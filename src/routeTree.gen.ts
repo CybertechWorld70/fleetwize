@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuditRouteImport } from './routes/audit'
+import { Route as DesignSystemRouteImport } from './routes/design-system'
 import { Route as FacilitiesRouteImport } from './routes/facilities'
 import { Route as MaintenanceRouteImport } from './routes/maintenance'
 import { Route as MovementsRouteImport } from './routes/movements'
@@ -18,6 +19,10 @@ import { Route as ReportsRouteImport } from './routes/reports'
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as UsersRouteImport } from './routes/users'
 import { Route as VehiclesRouteImport } from './routes/vehicles'
+import { Route as FieldIndexRouteImport } from './routes/field.index'
+import { Route as FieldActivityRouteImport } from './routes/field.activity'
+import { Route as FieldProfileRouteImport } from './routes/field.profile'
+import { Route as FieldVehiclesRouteImport } from './routes/field.vehicles'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -27,6 +32,11 @@ const IndexRoute = IndexRouteImport.update({
 const AuditRoute = AuditRouteImport.update({
   id: '/audit',
   path: '/audit',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DesignSystemRoute = DesignSystemRouteImport.update({
+  id: '/design-system',
+  path: '/design-system',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FacilitiesRoute = FacilitiesRouteImport.update({
@@ -64,10 +74,31 @@ const VehiclesRoute = VehiclesRouteImport.update({
   path: '/vehicles',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FieldIndexRoute = FieldIndexRouteImport.update({
+  id: '/field/',
+  path: '/field/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FieldActivityRoute = FieldActivityRouteImport.update({
+  id: '/field/activity',
+  path: '/field/activity',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FieldProfileRoute = FieldProfileRouteImport.update({
+  id: '/field/profile',
+  path: '/field/profile',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FieldVehiclesRoute = FieldVehiclesRouteImport.update({
+  id: '/field/vehicles',
+  path: '/field/vehicles',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/audit': typeof AuditRoute
+  '/design-system': typeof DesignSystemRoute
   '/facilities': typeof FacilitiesRoute
   '/maintenance': typeof MaintenanceRoute
   '/movements': typeof MovementsRoute
@@ -75,10 +106,15 @@ export interface FileRoutesByFullPath {
   '/settings': typeof SettingsRoute
   '/users': typeof UsersRoute
   '/vehicles': typeof VehiclesRoute
+  '/field/activity': typeof FieldActivityRoute
+  '/field/profile': typeof FieldProfileRoute
+  '/field/vehicles': typeof FieldVehiclesRoute
+  '/field/': typeof FieldIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/audit': typeof AuditRoute
+  '/design-system': typeof DesignSystemRoute
   '/facilities': typeof FacilitiesRoute
   '/maintenance': typeof MaintenanceRoute
   '/movements': typeof MovementsRoute
@@ -86,11 +122,16 @@ export interface FileRoutesByTo {
   '/settings': typeof SettingsRoute
   '/users': typeof UsersRoute
   '/vehicles': typeof VehiclesRoute
+  '/field/activity': typeof FieldActivityRoute
+  '/field/profile': typeof FieldProfileRoute
+  '/field/vehicles': typeof FieldVehiclesRoute
+  '/field': typeof FieldIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/audit': typeof AuditRoute
+  '/design-system': typeof DesignSystemRoute
   '/facilities': typeof FacilitiesRoute
   '/maintenance': typeof MaintenanceRoute
   '/movements': typeof MovementsRoute
@@ -98,12 +139,17 @@ export interface FileRoutesById {
   '/settings': typeof SettingsRoute
   '/users': typeof UsersRoute
   '/vehicles': typeof VehiclesRoute
+  '/field/activity': typeof FieldActivityRoute
+  '/field/profile': typeof FieldProfileRoute
+  '/field/vehicles': typeof FieldVehiclesRoute
+  '/field/': typeof FieldIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/audit'
+    | '/design-system'
     | '/facilities'
     | '/maintenance'
     | '/movements'
@@ -111,10 +157,15 @@ export interface FileRouteTypes {
     | '/settings'
     | '/users'
     | '/vehicles'
+    | '/field/activity'
+    | '/field/profile'
+    | '/field/vehicles'
+    | '/field/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/audit'
+    | '/design-system'
     | '/facilities'
     | '/maintenance'
     | '/movements'
@@ -122,10 +173,15 @@ export interface FileRouteTypes {
     | '/settings'
     | '/users'
     | '/vehicles'
+    | '/field/activity'
+    | '/field/profile'
+    | '/field/vehicles'
+    | '/field'
   id:
     | '__root__'
     | '/'
     | '/audit'
+    | '/design-system'
     | '/facilities'
     | '/maintenance'
     | '/movements'
@@ -133,11 +189,16 @@ export interface FileRouteTypes {
     | '/settings'
     | '/users'
     | '/vehicles'
+    | '/field/activity'
+    | '/field/profile'
+    | '/field/vehicles'
+    | '/field/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuditRoute: typeof AuditRoute
+  DesignSystemRoute: typeof DesignSystemRoute
   FacilitiesRoute: typeof FacilitiesRoute
   MaintenanceRoute: typeof MaintenanceRoute
   MovementsRoute: typeof MovementsRoute
@@ -145,6 +206,10 @@ export interface RootRouteChildren {
   SettingsRoute: typeof SettingsRoute
   UsersRoute: typeof UsersRoute
   VehiclesRoute: typeof VehiclesRoute
+  FieldActivityRoute: typeof FieldActivityRoute
+  FieldProfileRoute: typeof FieldProfileRoute
+  FieldVehiclesRoute: typeof FieldVehiclesRoute
+  FieldIndexRoute: typeof FieldIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -161,6 +226,13 @@ declare module '@tanstack/react-router' {
       path: '/audit'
       fullPath: '/audit'
       preLoaderRoute: typeof AuditRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/design-system': {
+      id: '/design-system'
+      path: '/design-system'
+      fullPath: '/design-system'
+      preLoaderRoute: typeof DesignSystemRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/facilities': {
@@ -212,12 +284,41 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VehiclesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/field/': {
+      id: '/field/'
+      path: '/field'
+      fullPath: '/field/'
+      preLoaderRoute: typeof FieldIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/field/activity': {
+      id: '/field/activity'
+      path: '/field/activity'
+      fullPath: '/field/activity'
+      preLoaderRoute: typeof FieldActivityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/field/profile': {
+      id: '/field/profile'
+      path: '/field/profile'
+      fullPath: '/field/profile'
+      preLoaderRoute: typeof FieldProfileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/field/vehicles': {
+      id: '/field/vehicles'
+      path: '/field/vehicles'
+      fullPath: '/field/vehicles'
+      preLoaderRoute: typeof FieldVehiclesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuditRoute: AuditRoute,
+  DesignSystemRoute: DesignSystemRoute,
   FacilitiesRoute: FacilitiesRoute,
   MaintenanceRoute: MaintenanceRoute,
   MovementsRoute: MovementsRoute,
@@ -225,6 +326,10 @@ const rootRouteChildren: RootRouteChildren = {
   SettingsRoute: SettingsRoute,
   UsersRoute: UsersRoute,
   VehiclesRoute: VehiclesRoute,
+  FieldActivityRoute: FieldActivityRoute,
+  FieldProfileRoute: FieldProfileRoute,
+  FieldVehiclesRoute: FieldVehiclesRoute,
+  FieldIndexRoute: FieldIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

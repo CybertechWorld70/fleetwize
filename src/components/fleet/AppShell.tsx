@@ -126,7 +126,7 @@ function SidebarFooter({ compact = false }: { compact?: boolean }) {
         <span className={cn(compact && "md:sr-only lg:not-sr-only")}>Design system</span>
       </Link>
       <p className={cn("px-3 pt-2 text-[0.6875rem] text-sidebar-muted", compact && "md:hidden lg:block")}>
-        Milestone 1 · design preview
+        Milestone 2 · database ready
       </p>
     </div>
   );

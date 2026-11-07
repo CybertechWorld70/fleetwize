@@ -218,3 +218,20 @@
     oklch(0.975 0.04 95) 10px 20px
   );
 }
+
+/* Google sign-in button — colours fixed by Google's branding guidelines (light theme). */
+@utility btn-google {
+  background-color: #ffffff;
+  border: 1px solid #747775;
+  color: #1f1f1f;
+  font-family: "Google Sans", var(--font-sans, ui-sans-serif), system-ui, sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 20px;
+  padding-left: 12px;
+  padding-right: 12px;
+  gap: 10px;
+  &:hover {
+    background-color: #f8f9fa;
+  }
+}

@@ -24,9 +24,10 @@ import { formatDateTime } from "@/lib/format";
 import { facilityName, SAMPLE_MAINTENANCE, SAMPLE_VEHICLES } from "@/lib/sample-data";
 
 export const Route = createFileRoute("/vehicles")({
-  validateSearch: (search: Record<string, unknown>): { q?: string } => ({
-    q: typeof search.q === "string" && search.q ? search.q : undefined,
-  }),
+  validateSearch: (search: Record<string, unknown>): { q?: string | undefined } => {
+    const q = search["q"];
+    return { q: typeof q === "string" && q ? q : undefined };
+  },
   head: () => ({
     meta: [
       { title: "Vehicles — Fleetwize" },

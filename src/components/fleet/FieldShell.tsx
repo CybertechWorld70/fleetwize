@@ -51,7 +51,7 @@ export function FieldShell({ children, title }: { children: ReactNode; title?: s
             <Wordmark inverted />
             <span className="flex items-center gap-1.5 rounded-full bg-sidebar-accent px-2.5 py-1 text-xs font-medium">
               <Building2 className="size-3.5" />
-              {facility.name}
+              {facility?.name ?? "No facility assigned"}
             </span>
           </div>
           {title && <h1 className="px-4 pb-3 text-lg font-semibold">{title}</h1>}

@@ -23,7 +23,7 @@ export const Route = createFileRoute("/field/profile")({
 
 function FieldProfile() {
   const { scope, setScope, facilities } = useFacilityScope();
-  const value = scope === "all" ? facilities[0].id : scope;
+  const value = scope === "all" ? (facilities[0]?.id ?? "") : scope;
 
   return (
     <FieldShell title="Profile">

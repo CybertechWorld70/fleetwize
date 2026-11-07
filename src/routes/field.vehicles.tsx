@@ -26,7 +26,7 @@ export const Route = createFileRoute("/field/vehicles")({
 
 function FieldVehicles() {
   const { scope, facilities } = useFacilityScope();
-  const facilityId = scope === "all" ? facilities[0].id : scope;
+  const facilityId = scope === "all" ? (facilities[0]?.id ?? "") : scope;
   const [q, setQ] = useState("");
 
   const rows = useMemo(() => {

@@ -35,4 +35,6 @@ use the editor.
 - The analyst mobile app lives in this project under `/field` as phone-first web screens — Expo cannot be built here (D-002).
 - Canonical status vocabularies, labels and transition rules live only in `src/lib/domain.ts` — one source keeps web, field app and server consistent.
 - Every approved or provisional business decision is recorded in `docs/decisions/README.md` — the docs require decisions never be silently assumed.
+- Clients only SELECT (facility-scoped policies); every business write is a SECURITY DEFINER database function that re-checks permission/state and writes its audit event in one transaction — keeps movements atomic and the server the only authority. Schema reference: `docs/database/README.md`.
+- System Admin is a global role in `user_roles`; facility roles live per assignment in `user_facilities` — users hold different roles at different facilities.
 - Web pages wrap themselves in `AppShell`; field pages wrap in `FieldShell` — keeps pages movable under an auth layout later without layout rewrites.

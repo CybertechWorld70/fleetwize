@@ -623,6 +623,47 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      actor_name: { Args: { _uid: string }; Returns: string }
+      admin_assert_can_manage_user: {
+        Args: { _user: string }
+        Returns: undefined
+      }
+      admin_assign_facility_role: {
+        Args: {
+          _facility: string
+          _role: Database["public"]["Enums"]["facility_role"]
+          _user: string
+        }
+        Returns: undefined
+      }
+      admin_check_invite: {
+        Args: { _assignments: Json; _make_system_admin: boolean }
+        Returns: undefined
+      }
+      admin_remove_facility_role: {
+        Args: { _facility: string; _user: string }
+        Returns: undefined
+      }
+      admin_set_account_status: {
+        Args: { _active: boolean; _reason?: string; _user: string }
+        Returns: Database["public"]["Enums"]["account_status"]
+      }
+      admin_set_system_admin: {
+        Args: { _grant: boolean; _user: string }
+        Returns: undefined
+      }
+      can_assign_facility_role: {
+        Args: {
+          _actor: string
+          _facility: string
+          _role: Database["public"]["Enums"]["facility_role"]
+        }
+        Returns: boolean
+      }
+      can_manage_user: {
+        Args: { _actor: string; _target: string }
+        Returns: boolean
+      }
       can_view_user: {
         Args: { _target: string; _viewer: string }
         Returns: boolean

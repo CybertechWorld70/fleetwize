@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowDownToLine, ChevronRight, Handshake, Search } from "lucide-react";
 
 import { FieldShell } from "@/components/fleet/FieldShell";
+import { useFacilityScope } from "@/components/fleet/facility-scope";
 import { StatusBadge } from "@/components/fleet/StatusBadge";
 import { MOVEMENT_TYPE, SYNC_STATE } from "@/lib/domain";
 import { formatDateTime } from "@/lib/format";
@@ -22,7 +23,9 @@ export const Route = createFileRoute("/_authenticated/field/")({
 });
 
 function FieldHome() {
-  const confirmed = SAMPLE_MOVEMENTS.filter((m) => m.facilityId === "fac-lag").slice(0, 3);
+  const { scope, facilities } = useFacilityScope();
+  const facilityId = scope === "all" ? facilities[0]?.id : scope;
+  const confirmed = SAMPLE_MOVEMENTS.filter((m) => m.facilityId === facilityId).slice(0, 3);
   const local = SAMPLE_DRAFTS.filter((d) => d.state !== "synced");
 
   return (

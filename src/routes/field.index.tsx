@@ -55,7 +55,7 @@ function FieldHome() {
 
       {local.length > 0 && (
         <section>
-          <h2 className="text-eyebrow mb-2 text-muted-foreground">Saved on this phone · not yet confirmed</h2>
+          <h2 className="type-eyebrow mb-2 text-muted-foreground">Saved on this phone · not yet confirmed</h2>
           <ul className="divide-y overflow-hidden rounded-xl border border-dashed bg-card">
             {local.map((d) => (
               <li key={d.id} className="flex items-center gap-3 px-4 py-3">
@@ -74,7 +74,7 @@ function FieldHome() {
 
       <section>
         <div className="mb-2 flex items-center justify-between">
-          <h2 className="text-eyebrow text-muted-foreground">Recent confirmed activity</h2>
+          <h2 className="type-eyebrow text-muted-foreground">Recent confirmed activity</h2>
           <Link to="/field/activity" className="text-xs font-medium text-primary">
             See all
           </Link>

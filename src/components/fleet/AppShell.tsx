@@ -75,7 +75,7 @@ function NavList({ compact = false, onNavigate }: { compact?: boolean; onNavigat
         <div key={g.group}>
           <p
             className={cn(
-              "text-eyebrow mb-2 px-3 text-sidebar-muted",
+              "type-eyebrow mb-2 px-3 text-sidebar-muted",
               compact && "md:sr-only lg:not-sr-only",
             )}
           >

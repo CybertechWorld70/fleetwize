@@ -87,7 +87,7 @@ function Movements() {
               {rows.map((m) => (
                 <TableRow key={m.id}>
                   <TableCell className="pl-5 font-mono text-xs font-medium">{m.ref}</TableCell>
-                  <TableCell className="font-medium">{vehicleById(m.vehicleId)?.registration}</TableCell>
+                  <TableCell className="whitespace-nowrap font-medium">{vehicleById(m.vehicleId)?.registration}</TableCell>
                   <TableCell>
                     <StatusBadge {...MOVEMENT_TYPE[m.type]} />
                   </TableCell>

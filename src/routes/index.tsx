@@ -163,15 +163,15 @@ function Overview() {
                   return (
                     <TableRow key={m.id}>
                       <TableCell className="pl-5 font-mono text-xs font-medium">{m.ref}</TableCell>
-                      <TableCell className="font-medium">{vehicleById(m.vehicleId)?.registration}</TableCell>
+                      <TableCell className="whitespace-nowrap font-medium">{vehicleById(m.vehicleId)?.registration}</TableCell>
                       <TableCell>
                         <StatusBadge tone={t.tone} label={t.label} />
                       </TableCell>
                       <TableCell className="hidden text-muted-foreground md:table-cell">
                         {m.from} → {m.to}
                       </TableCell>
-                      <TableCell className="hidden lg:table-cell">{m.actor}</TableCell>
-                      <TableCell className="tabular pr-5 text-right text-muted-foreground">
+                      <TableCell className="hidden whitespace-nowrap lg:table-cell">{m.actor}</TableCell>
+                      <TableCell className="tabular whitespace-nowrap pr-5 text-right text-muted-foreground">
                         {formatDateTime(m.at)}
                       </TableCell>
                     </TableRow>

@@ -37,7 +37,7 @@ export function KpiCard({
         <span className="text-sm font-medium text-muted-foreground">{label}</span>
         <ArrowUpRight className="size-4 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100" />
       </div>
-      <span className="text-metric text-foreground">{value}</span>
+      <span className="type-metric text-foreground">{value}</span>
       <span className="text-xs text-muted-foreground">{definition}</span>
     </Link>
   );

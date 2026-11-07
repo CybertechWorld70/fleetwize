@@ -29,7 +29,7 @@ function FieldActivity() {
   return (
     <FieldShell title="Activity">
       <section>
-        <h2 className="text-eyebrow mb-2 flex items-center gap-1.5 text-muted-foreground">
+        <h2 className="type-eyebrow mb-2 flex items-center gap-1.5 text-muted-foreground">
           <CloudUpload className="size-3.5" /> Sync queue · on this phone
         </h2>
         <ul className="space-y-2.5">
@@ -64,7 +64,7 @@ function FieldActivity() {
       </section>
 
       <section>
-        <h2 className="text-eyebrow mb-2 flex items-center gap-1.5 text-muted-foreground">
+        <h2 className="type-eyebrow mb-2 flex items-center gap-1.5 text-muted-foreground">
           <CheckCircle2 className="size-3.5" /> Confirmed by server
         </h2>
         <ul className="divide-y overflow-hidden rounded-xl border bg-card">

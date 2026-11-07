@@ -169,20 +169,20 @@
 }
 
 /* Typography scale from the Phase 2 spec */
-@utility text-page-title {
+@utility type-page-title {
   font-size: 1.625rem;
   line-height: 2rem;
   font-weight: 600;
   letter-spacing: -0.015em;
 }
 
-@utility text-section-title {
+@utility type-section-title {
   font-size: 1rem;
   line-height: 1.5rem;
   font-weight: 600;
 }
 
-@utility text-eyebrow {
+@utility type-eyebrow {
   font-size: 0.6875rem;
   line-height: 1rem;
   font-weight: 600;
@@ -190,7 +190,7 @@
   text-transform: uppercase;
 }
 
-@utility text-metric {
+@utility type-metric {
   font-size: 1.875rem;
   line-height: 2.25rem;
   font-weight: 600;

@@ -69,12 +69,12 @@ function DesignSystem() {
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <Panel title="Typography · Inter">
           <div className="space-y-3 p-5">
-            <p className="text-page-title">Page title · 26 / semibold</p>
-            <p className="text-section-title">Section title · 16 / semibold</p>
+            <p className="type-page-title">Page title · 26 / semibold</p>
+            <p className="type-section-title">Section title · 16 / semibold</p>
             <p>Body · 14 / regular. Calm, operational and precise.</p>
             <p className="text-xs text-muted-foreground">Metadata · 12 / slate</p>
-            <p className="text-eyebrow text-muted-foreground">Eyebrow label</p>
-            <p className="text-metric">1,284</p>
+            <p className="type-eyebrow text-muted-foreground">Eyebrow label</p>
+            <p className="type-metric">1,284</p>
           </div>
         </Panel>
         <Panel title="Buttons & fields">

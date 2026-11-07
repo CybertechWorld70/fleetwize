@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Fleetwize project rules
+
+- Backend is Lovable Cloud (DB policies + TanStack server functions), not NestJS/Prisma — product owner approved the change (docs/decisions D-001) so the preview runs on live data.
+- The analyst mobile app lives in this project under `/field` as phone-first web screens — Expo cannot be built here (D-002).
+- Canonical status vocabularies, labels and transition rules live only in `src/lib/domain.ts` — one source keeps web, field app and server consistent.
+- Every approved or provisional business decision is recorded in `docs/decisions/README.md` — the docs require decisions never be silently assumed.
+- Web pages wrap themselves in `AppShell`; field pages wrap in `FieldShell` — keeps pages movable under an auth layout later without layout rewrites.

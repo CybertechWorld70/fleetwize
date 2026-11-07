@@ -1,4 +1,3 @@
-import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 const G_LOGO = (
@@ -22,9 +21,17 @@ export function GoogleButton({
   className?: string;
 }) {
   return (
-    <Button type="button" onClick={onClick} disabled={disabled} className={cn("btn-google h-10 w-full shadow-none", className)}>
+    <button
+      type="button"
+      onClick={onClick}
+      disabled={disabled}
+      className={cn(
+        "btn-google inline-flex h-10 w-full cursor-pointer items-center justify-center rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60",
+        className,
+      )}
+    >
       {G_LOGO}
       <span>{label}</span>
-    </Button>
+    </button>
   );
 }

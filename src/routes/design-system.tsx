@@ -5,6 +5,7 @@ import { AppShell } from "@/components/fleet/AppShell";
 import { PageHeader, Panel } from "@/components/fleet/PageHeader";
 import { EmptyState, ErrorState, LoadingRows, PermissionDenied } from "@/components/fleet/States";
 import { StatusBadge } from "@/components/fleet/StatusBadge";
+import { FullLogo, Wordmark } from "@/components/fleet/Wordmark";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -38,6 +39,7 @@ export const Route = createFileRoute("/design-system")({
 const SWATCHES = [
   { name: "Brand navy", cls: "bg-brand", hex: "#142B4A" },
   { name: "Action blue", cls: "bg-primary", hex: "#2563EB" },
+  { name: "Brand teal", cls: "bg-brand-teal", hex: "#04D09D" },
   { name: "Canvas", cls: "bg-background border", hex: "#F5F7FA" },
   { name: "Surface", cls: "bg-card border", hex: "#FFFFFF" },
   { name: "Text", cls: "bg-foreground", hex: "#172033" },
@@ -53,6 +55,20 @@ function DesignSystem() {
   return (
     <AppShell>
       <PageHeader eyebrow="Foundations" title="Design system" description="Phase 2 tokens and components. Every screen draws from these." />
+
+      <Panel title="Brand">
+        <div className="grid grid-cols-1 gap-4 p-5 md:grid-cols-2">
+          <div className="flex items-center justify-center rounded-lg border bg-card p-8">
+            <FullLogo className="w-72" />
+          </div>
+          <div className="flex items-center justify-center rounded-lg bg-brand p-8">
+            <Wordmark inverted className="scale-150" />
+          </div>
+        </div>
+        <p className="px-5 pb-5 text-xs text-muted-foreground">
+          Full logo on light surfaces. On navy surfaces use the app icon with the light wordmark.
+        </p>
+      </Panel>
 
       <Panel title="Colour">
         <div className="grid grid-cols-2 gap-4 p-5 sm:grid-cols-4 lg:grid-cols-6">

@@ -143,7 +143,7 @@ export const SAMPLE_AUDIT: SampleAudit[] = [
 
 export const SAMPLE_DRAFTS: SampleDraft[] = [
   { id: "d-3", vehicleReg: "LND-482-KA", action: "temporary_handover", createdAt: "2026-11-07T10:48:00Z", state: "queued" },
-  { id: "d-2", vehicleReg: "KJA-219-XB", action: "return", createdAt: "2026-11-07T10:20:00Z", state: "conflict", note: "Vehicle already returned by Tunde Bakare at 09:58." },
+  { id: "d-2", vehicleReg: "KJA-219-XB", action: "return", createdAt: "2026-11-07T10:20:00Z", state: "conflict", note: "Vehicle already returned by Tunde Bakare at 10:58." },
   { id: "d-1", vehicleReg: "APP-771-LG", action: "check_in", createdAt: "2026-11-07T07:02:00Z", state: "synced" },
 ];
 

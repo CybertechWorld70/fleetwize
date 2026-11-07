@@ -24,3 +24,7 @@ Provisional = adopted from the documented proposals; the product owner may chang
 | P-08 | Overview KPIs: Total vehicles, In facility, In temporary custody, Maintenance attention (open records). Scoped to selected facilities. | Design spec §5, PRD §11 |
 | P-09 | Permanent ownership transfer requires Vehicle Manager (at the vehicle's facility) or System Admin. | PRD §3, Design spec M07 |
 | P-10 | Reversal requires Vehicle Manager or System Admin, a reason, and must not conflict with later movements. | PRD BL-07/08 |
+| P-11 | The first account ever created becomes System Admin (bootstrap). Everyone after that has no access until assigned to a facility. | PRD §2.3 "bootstrap access" |
+| P-12 | Audit log is visible to Vehicle Managers and Vehicle Admins at the facility, and to System Admins. Analysts do not see it. | Handoff §10 "permission-controlled" |
+| P-13 | System Admin is a global role; Analyst/Admin/Manager are per-facility roles. | Handoff §2, §6.2 |
+| P-14 | Money is stored in Naira (NGN) with two decimals. | Handoff §6.2 "Decimal for money" |

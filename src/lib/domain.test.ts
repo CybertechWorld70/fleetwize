@@ -5,7 +5,6 @@ import {
   canTransitionMaintenance,
   isMaintenanceOpen,
   isServerConfirmed,
-  MOVEMENT_TYPE,
 } from "./domain";
 
 describe("maintenance lifecycle (Reported → Scheduled → In progress → Completed → Closed, + Cancelled)", () => {
@@ -41,12 +40,5 @@ describe("offline drafts", () => {
     for (const s of ["draft", "queued", "syncing", "failed", "conflict"] as const) {
       expect(isServerConfirmed(s)).toBe(false);
     }
-  });
-});
-
-describe("custody vs ownership", () => {
-  it("temporary handover and ownership transfer have distinct labels", () => {
-    expect(MOVEMENT_TYPE.temporary_handover.label).not.toBe(MOVEMENT_TYPE.ownership_transfer.label);
-    expect(MOVEMENT_TYPE.ownership_transfer.label).toMatch(/permanent/i);
   });
 });

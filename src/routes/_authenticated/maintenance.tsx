@@ -14,7 +14,7 @@ import { MAINTENANCE_STATUS, PRIORITY, type MaintenanceStatus } from "@/lib/doma
 import { formatDate, formatDateTime } from "@/lib/format";
 import { facilityName, SAMPLE_MAINTENANCE, vehicleById } from "@/lib/sample-data";
 
-export const Route = createFileRoute("/maintenance")({
+export const Route = createFileRoute("/_authenticated/maintenance")({
   head: () => ({
     meta: [
       { title: "Maintenance — Fleetwize" },

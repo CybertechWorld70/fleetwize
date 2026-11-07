@@ -4,7 +4,7 @@ import { ArrowRight, BookCheck, Palette, Smartphone } from "lucide-react";
 import { AppShell } from "@/components/fleet/AppShell";
 import { PageHeader, Panel } from "@/components/fleet/PageHeader";
 
-export const Route = createFileRoute("/settings")({
+export const Route = createFileRoute("/_authenticated/settings")({
   head: () => ({
     meta: [
       { title: "Settings — Fleetwize" },

@@ -7,7 +7,7 @@ import { MOVEMENT_TYPE, SYNC_STATE } from "@/lib/domain";
 import { formatDateTime } from "@/lib/format";
 import { SAMPLE_DRAFTS, SAMPLE_MOVEMENTS, vehicleById } from "@/lib/sample-data";
 
-export const Route = createFileRoute("/field/")({
+export const Route = createFileRoute("/_authenticated/field/")({
   head: () => ({
     meta: [
       { title: "Field home — Fleetwize" },

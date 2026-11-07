@@ -7,7 +7,7 @@ import { PageHeader, Panel } from "@/components/fleet/PageHeader";
 import { EmptyState } from "@/components/fleet/States";
 import { cn } from "@/lib/utils";
 
-export const Route = createFileRoute("/reports")({
+export const Route = createFileRoute("/_authenticated/reports")({
   head: () => ({
     meta: [
       { title: "Reports — Fleetwize" },

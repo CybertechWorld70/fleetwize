@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { SAMPLE_FACILITIES, SAMPLE_USERS, SAMPLE_VEHICLES } from "@/lib/sample-data";
 
-export const Route = createFileRoute("/facilities")({
+export const Route = createFileRoute("/_authenticated/facilities")({
   head: () => ({
     meta: [
       { title: "Facilities — Fleetwize" },

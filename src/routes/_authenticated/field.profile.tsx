@@ -7,7 +7,7 @@ import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
-export const Route = createFileRoute("/field/profile")({
+export const Route = createFileRoute("/_authenticated/field/profile")({
   head: () => ({
     meta: [
       { title: "Profile — Fleetwize" },

@@ -22,7 +22,7 @@ import {
   SYNC_STATES,
 } from "@/lib/domain";
 
-export const Route = createFileRoute("/design-system")({
+export const Route = createFileRoute("/_authenticated/design-system")({
   head: () => ({
     meta: [
       { title: "Design system — Fleetwize" },

@@ -191,7 +191,7 @@ export function AppShell({ children }: { children: ReactNode }) {
               <Wordmark inverted />
             </span>
             <span className="hidden md:inline lg:hidden">
-              <Wordmark inverted className="[&>span:last-child]:hidden" />
+              <Wordmark inverted iconOnly />
             </span>
           </Link>
         </div>

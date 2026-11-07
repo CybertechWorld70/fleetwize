@@ -12,7 +12,7 @@ import { ACCOUNT_STATUS, ROLE_LABEL } from "@/lib/domain";
 import { formatDateTime } from "@/lib/format";
 import { facilityName, SAMPLE_USERS } from "@/lib/sample-data";
 
-export const Route = createFileRoute("/users")({
+export const Route = createFileRoute("/_authenticated/users/")({
   head: () => ({
     meta: [
       { title: "Users & roles — Fleetwize" },

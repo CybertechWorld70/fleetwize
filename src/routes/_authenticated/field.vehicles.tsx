@@ -10,7 +10,7 @@ import { Input } from "@/components/ui/input";
 import { OPERATIONAL_STATUS } from "@/lib/domain";
 import { facilityName, SAMPLE_VEHICLES } from "@/lib/sample-data";
 
-export const Route = createFileRoute("/field/vehicles")({
+export const Route = createFileRoute("/_authenticated/field/vehicles")({
   head: () => ({
     meta: [
       { title: "Find vehicle — Fleetwize" },

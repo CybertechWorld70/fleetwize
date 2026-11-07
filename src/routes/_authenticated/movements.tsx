@@ -14,7 +14,7 @@ import { MOVEMENT_TYPE, type MovementType } from "@/lib/domain";
 import { formatDateTime } from "@/lib/format";
 import { facilityName, SAMPLE_MOVEMENTS, vehicleById } from "@/lib/sample-data";
 
-export const Route = createFileRoute("/movements")({
+export const Route = createFileRoute("/_authenticated/movements")({
   head: () => ({
     meta: [
       { title: "Movements — Fleetwize" },

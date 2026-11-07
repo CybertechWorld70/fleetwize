@@ -9,91 +9,101 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as IndexRouteImport } from './routes/index'
-import { Route as AuditRouteImport } from './routes/audit'
-import { Route as DesignSystemRouteImport } from './routes/design-system'
-import { Route as FacilitiesRouteImport } from './routes/facilities'
-import { Route as MaintenanceRouteImport } from './routes/maintenance'
-import { Route as MovementsRouteImport } from './routes/movements'
-import { Route as ReportsRouteImport } from './routes/reports'
-import { Route as SettingsRouteImport } from './routes/settings'
-import { Route as UsersRouteImport } from './routes/users'
-import { Route as VehiclesRouteImport } from './routes/vehicles'
-import { Route as FieldIndexRouteImport } from './routes/field.index'
-import { Route as FieldActivityRouteImport } from './routes/field.activity'
-import { Route as FieldProfileRouteImport } from './routes/field.profile'
-import { Route as FieldVehiclesRouteImport } from './routes/field.vehicles'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as AuthenticatedIndexRouteImport } from './routes/_authenticated/index'
+import { Route as AuthenticatedAuditRouteImport } from './routes/_authenticated/audit'
+import { Route as AuthenticatedDesignSystemRouteImport } from './routes/_authenticated/design-system'
+import { Route as AuthenticatedFacilitiesRouteImport } from './routes/_authenticated/facilities'
+import { Route as AuthenticatedMaintenanceRouteImport } from './routes/_authenticated/maintenance'
+import { Route as AuthenticatedMovementsRouteImport } from './routes/_authenticated/movements'
+import { Route as AuthenticatedReportsRouteImport } from './routes/_authenticated/reports'
+import { Route as AuthenticatedSettingsRouteImport } from './routes/_authenticated/settings'
+import { Route as AuthenticatedVehiclesRouteImport } from './routes/_authenticated/vehicles'
+import { Route as AuthenticatedFieldIndexRouteImport } from './routes/_authenticated/field.index'
+import { Route as AuthenticatedFieldActivityRouteImport } from './routes/_authenticated/field.activity'
+import { Route as AuthenticatedFieldProfileRouteImport } from './routes/_authenticated/field.profile'
+import { Route as AuthenticatedFieldVehiclesRouteImport } from './routes/_authenticated/field.vehicles'
+import { Route as AuthenticatedUsersIndexRouteImport } from './routes/_authenticated/users.index'
 import { Route as ApiPublicHealthRouteImport } from './routes/api/public/health'
 
-const IndexRoute = IndexRouteImport.update({
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedIndexRoute = AuthenticatedIndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const AuditRoute = AuditRouteImport.update({
+const AuthenticatedAuditRoute = AuthenticatedAuditRouteImport.update({
   id: '/audit',
   path: '/audit',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const DesignSystemRoute = DesignSystemRouteImport.update({
-  id: '/design-system',
-  path: '/design-system',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const FacilitiesRoute = FacilitiesRouteImport.update({
+const AuthenticatedDesignSystemRoute =
+  AuthenticatedDesignSystemRouteImport.update({
+    id: '/design-system',
+    path: '/design-system',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedFacilitiesRoute = AuthenticatedFacilitiesRouteImport.update({
   id: '/facilities',
   path: '/facilities',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const MaintenanceRoute = MaintenanceRouteImport.update({
-  id: '/maintenance',
-  path: '/maintenance',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const MovementsRoute = MovementsRouteImport.update({
+const AuthenticatedMaintenanceRoute =
+  AuthenticatedMaintenanceRouteImport.update({
+    id: '/maintenance',
+    path: '/maintenance',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedMovementsRoute = AuthenticatedMovementsRouteImport.update({
   id: '/movements',
   path: '/movements',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const ReportsRoute = ReportsRouteImport.update({
+const AuthenticatedReportsRoute = AuthenticatedReportsRouteImport.update({
   id: '/reports',
   path: '/reports',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const SettingsRoute = SettingsRouteImport.update({
+const AuthenticatedSettingsRoute = AuthenticatedSettingsRouteImport.update({
   id: '/settings',
   path: '/settings',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const UsersRoute = UsersRouteImport.update({
-  id: '/users',
-  path: '/users',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const VehiclesRoute = VehiclesRouteImport.update({
+const AuthenticatedVehiclesRoute = AuthenticatedVehiclesRouteImport.update({
   id: '/vehicles',
   path: '/vehicles',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const FieldIndexRoute = FieldIndexRouteImport.update({
+const AuthenticatedFieldIndexRoute = AuthenticatedFieldIndexRouteImport.update({
   id: '/field/',
   path: '/field/',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const FieldActivityRoute = FieldActivityRouteImport.update({
-  id: '/field/activity',
-  path: '/field/activity',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const FieldProfileRoute = FieldProfileRouteImport.update({
-  id: '/field/profile',
-  path: '/field/profile',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const FieldVehiclesRoute = FieldVehiclesRouteImport.update({
-  id: '/field/vehicles',
-  path: '/field/vehicles',
-  getParentRoute: () => rootRouteImport,
+const AuthenticatedFieldActivityRoute =
+  AuthenticatedFieldActivityRouteImport.update({
+    id: '/field/activity',
+    path: '/field/activity',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedFieldProfileRoute =
+  AuthenticatedFieldProfileRouteImport.update({
+    id: '/field/profile',
+    path: '/field/profile',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedFieldVehiclesRoute =
+  AuthenticatedFieldVehiclesRouteImport.update({
+    id: '/field/vehicles',
+    path: '/field/vehicles',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedUsersIndexRoute = AuthenticatedUsersIndexRouteImport.update({
+  id: '/users/',
+  path: '/users/',
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const ApiPublicHealthRoute = ApiPublicHealthRouteImport.update({
   id: '/api/public/health',
@@ -102,56 +112,57 @@ const ApiPublicHealthRoute = ApiPublicHealthRouteImport.update({
 } as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute
-  '/audit': typeof AuditRoute
-  '/design-system': typeof DesignSystemRoute
-  '/facilities': typeof FacilitiesRoute
-  '/maintenance': typeof MaintenanceRoute
-  '/movements': typeof MovementsRoute
-  '/reports': typeof ReportsRoute
-  '/settings': typeof SettingsRoute
-  '/users': typeof UsersRoute
-  '/vehicles': typeof VehiclesRoute
-  '/field/activity': typeof FieldActivityRoute
-  '/field/profile': typeof FieldProfileRoute
-  '/field/vehicles': typeof FieldVehiclesRoute
-  '/field/': typeof FieldIndexRoute
+  '/': typeof AuthenticatedIndexRoute
+  '/audit': typeof AuthenticatedAuditRoute
+  '/design-system': typeof AuthenticatedDesignSystemRoute
+  '/facilities': typeof AuthenticatedFacilitiesRoute
+  '/maintenance': typeof AuthenticatedMaintenanceRoute
+  '/movements': typeof AuthenticatedMovementsRoute
+  '/reports': typeof AuthenticatedReportsRoute
+  '/settings': typeof AuthenticatedSettingsRoute
+  '/vehicles': typeof AuthenticatedVehiclesRoute
+  '/field/activity': typeof AuthenticatedFieldActivityRoute
+  '/field/profile': typeof AuthenticatedFieldProfileRoute
+  '/field/vehicles': typeof AuthenticatedFieldVehiclesRoute
   '/api/public/health': typeof ApiPublicHealthRoute
+  '/field/': typeof AuthenticatedFieldIndexRoute
+  '/users/': typeof AuthenticatedUsersIndexRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute
-  '/audit': typeof AuditRoute
-  '/design-system': typeof DesignSystemRoute
-  '/facilities': typeof FacilitiesRoute
-  '/maintenance': typeof MaintenanceRoute
-  '/movements': typeof MovementsRoute
-  '/reports': typeof ReportsRoute
-  '/settings': typeof SettingsRoute
-  '/users': typeof UsersRoute
-  '/vehicles': typeof VehiclesRoute
-  '/field/activity': typeof FieldActivityRoute
-  '/field/profile': typeof FieldProfileRoute
-  '/field/vehicles': typeof FieldVehiclesRoute
-  '/field': typeof FieldIndexRoute
+  '/audit': typeof AuthenticatedAuditRoute
+  '/design-system': typeof AuthenticatedDesignSystemRoute
+  '/facilities': typeof AuthenticatedFacilitiesRoute
+  '/maintenance': typeof AuthenticatedMaintenanceRoute
+  '/movements': typeof AuthenticatedMovementsRoute
+  '/reports': typeof AuthenticatedReportsRoute
+  '/settings': typeof AuthenticatedSettingsRoute
+  '/vehicles': typeof AuthenticatedVehiclesRoute
+  '/': typeof AuthenticatedIndexRoute
+  '/field/activity': typeof AuthenticatedFieldActivityRoute
+  '/field/profile': typeof AuthenticatedFieldProfileRoute
+  '/field/vehicles': typeof AuthenticatedFieldVehiclesRoute
   '/api/public/health': typeof ApiPublicHealthRoute
+  '/field': typeof AuthenticatedFieldIndexRoute
+  '/users': typeof AuthenticatedUsersIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/': typeof IndexRoute
-  '/audit': typeof AuditRoute
-  '/design-system': typeof DesignSystemRoute
-  '/facilities': typeof FacilitiesRoute
-  '/maintenance': typeof MaintenanceRoute
-  '/movements': typeof MovementsRoute
-  '/reports': typeof ReportsRoute
-  '/settings': typeof SettingsRoute
-  '/users': typeof UsersRoute
-  '/vehicles': typeof VehiclesRoute
-  '/field/activity': typeof FieldActivityRoute
-  '/field/profile': typeof FieldProfileRoute
-  '/field/vehicles': typeof FieldVehiclesRoute
-  '/field/': typeof FieldIndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/_authenticated/audit': typeof AuthenticatedAuditRoute
+  '/_authenticated/design-system': typeof AuthenticatedDesignSystemRoute
+  '/_authenticated/facilities': typeof AuthenticatedFacilitiesRoute
+  '/_authenticated/maintenance': typeof AuthenticatedMaintenanceRoute
+  '/_authenticated/movements': typeof AuthenticatedMovementsRoute
+  '/_authenticated/reports': typeof AuthenticatedReportsRoute
+  '/_authenticated/settings': typeof AuthenticatedSettingsRoute
+  '/_authenticated/vehicles': typeof AuthenticatedVehiclesRoute
+  '/_authenticated/': typeof AuthenticatedIndexRoute
+  '/_authenticated/field/activity': typeof AuthenticatedFieldActivityRoute
+  '/_authenticated/field/profile': typeof AuthenticatedFieldProfileRoute
+  '/_authenticated/field/vehicles': typeof AuthenticatedFieldVehiclesRoute
   '/api/public/health': typeof ApiPublicHealthRoute
+  '/_authenticated/field/': typeof AuthenticatedFieldIndexRoute
+  '/_authenticated/users/': typeof AuthenticatedUsersIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -164,16 +175,15 @@ export interface FileRouteTypes {
     | '/movements'
     | '/reports'
     | '/settings'
-    | '/users'
     | '/vehicles'
     | '/field/activity'
     | '/field/profile'
     | '/field/vehicles'
-    | '/field/'
     | '/api/public/health'
+    | '/field/'
+    | '/users/'
   fileRoutesByTo: FileRoutesByTo
   to:
-    | '/'
     | '/audit'
     | '/design-system'
     | '/facilities'
@@ -181,149 +191,145 @@ export interface FileRouteTypes {
     | '/movements'
     | '/reports'
     | '/settings'
-    | '/users'
     | '/vehicles'
+    | '/'
     | '/field/activity'
     | '/field/profile'
     | '/field/vehicles'
-    | '/field'
     | '/api/public/health'
+    | '/field'
+    | '/users'
   id:
     | '__root__'
-    | '/'
-    | '/audit'
-    | '/design-system'
-    | '/facilities'
-    | '/maintenance'
-    | '/movements'
-    | '/reports'
-    | '/settings'
-    | '/users'
-    | '/vehicles'
-    | '/field/activity'
-    | '/field/profile'
-    | '/field/vehicles'
-    | '/field/'
+    | '/_authenticated'
+    | '/_authenticated/audit'
+    | '/_authenticated/design-system'
+    | '/_authenticated/facilities'
+    | '/_authenticated/maintenance'
+    | '/_authenticated/movements'
+    | '/_authenticated/reports'
+    | '/_authenticated/settings'
+    | '/_authenticated/vehicles'
+    | '/_authenticated/'
+    | '/_authenticated/field/activity'
+    | '/_authenticated/field/profile'
+    | '/_authenticated/field/vehicles'
     | '/api/public/health'
+    | '/_authenticated/field/'
+    | '/_authenticated/users/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute
-  AuditRoute: typeof AuditRoute
-  DesignSystemRoute: typeof DesignSystemRoute
-  FacilitiesRoute: typeof FacilitiesRoute
-  MaintenanceRoute: typeof MaintenanceRoute
-  MovementsRoute: typeof MovementsRoute
-  ReportsRoute: typeof ReportsRoute
-  SettingsRoute: typeof SettingsRoute
-  UsersRoute: typeof UsersRoute
-  VehiclesRoute: typeof VehiclesRoute
-  FieldActivityRoute: typeof FieldActivityRoute
-  FieldProfileRoute: typeof FieldProfileRoute
-  FieldVehiclesRoute: typeof FieldVehiclesRoute
-  FieldIndexRoute: typeof FieldIndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   ApiPublicHealthRoute: typeof ApiPublicHealthRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/': {
-      id: '/'
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/': {
+      id: '/_authenticated/'
       path: '/'
       fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AuthenticatedIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/audit': {
-      id: '/audit'
+    '/_authenticated/audit': {
+      id: '/_authenticated/audit'
       path: '/audit'
       fullPath: '/audit'
-      preLoaderRoute: typeof AuditRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AuthenticatedAuditRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/design-system': {
-      id: '/design-system'
+    '/_authenticated/design-system': {
+      id: '/_authenticated/design-system'
       path: '/design-system'
       fullPath: '/design-system'
-      preLoaderRoute: typeof DesignSystemRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AuthenticatedDesignSystemRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/facilities': {
-      id: '/facilities'
+    '/_authenticated/facilities': {
+      id: '/_authenticated/facilities'
       path: '/facilities'
       fullPath: '/facilities'
-      preLoaderRoute: typeof FacilitiesRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AuthenticatedFacilitiesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/maintenance': {
-      id: '/maintenance'
+    '/_authenticated/maintenance': {
+      id: '/_authenticated/maintenance'
       path: '/maintenance'
       fullPath: '/maintenance'
-      preLoaderRoute: typeof MaintenanceRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AuthenticatedMaintenanceRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/movements': {
-      id: '/movements'
+    '/_authenticated/movements': {
+      id: '/_authenticated/movements'
       path: '/movements'
       fullPath: '/movements'
-      preLoaderRoute: typeof MovementsRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AuthenticatedMovementsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/reports': {
-      id: '/reports'
+    '/_authenticated/reports': {
+      id: '/_authenticated/reports'
       path: '/reports'
       fullPath: '/reports'
-      preLoaderRoute: typeof ReportsRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AuthenticatedReportsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/settings': {
-      id: '/settings'
+    '/_authenticated/settings': {
+      id: '/_authenticated/settings'
       path: '/settings'
       fullPath: '/settings'
-      preLoaderRoute: typeof SettingsRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AuthenticatedSettingsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/users': {
-      id: '/users'
-      path: '/users'
-      fullPath: '/users'
-      preLoaderRoute: typeof UsersRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/vehicles': {
-      id: '/vehicles'
+    '/_authenticated/vehicles': {
+      id: '/_authenticated/vehicles'
       path: '/vehicles'
       fullPath: '/vehicles'
-      preLoaderRoute: typeof VehiclesRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AuthenticatedVehiclesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/field/': {
-      id: '/field/'
+    '/_authenticated/field/': {
+      id: '/_authenticated/field/'
       path: '/field'
       fullPath: '/field/'
-      preLoaderRoute: typeof FieldIndexRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AuthenticatedFieldIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/field/activity': {
-      id: '/field/activity'
+    '/_authenticated/field/activity': {
+      id: '/_authenticated/field/activity'
       path: '/field/activity'
       fullPath: '/field/activity'
-      preLoaderRoute: typeof FieldActivityRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AuthenticatedFieldActivityRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/field/profile': {
-      id: '/field/profile'
+    '/_authenticated/field/profile': {
+      id: '/_authenticated/field/profile'
       path: '/field/profile'
       fullPath: '/field/profile'
-      preLoaderRoute: typeof FieldProfileRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AuthenticatedFieldProfileRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/field/vehicles': {
-      id: '/field/vehicles'
+    '/_authenticated/field/vehicles': {
+      id: '/_authenticated/field/vehicles'
       path: '/field/vehicles'
       fullPath: '/field/vehicles'
-      preLoaderRoute: typeof FieldVehiclesRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AuthenticatedFieldVehiclesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/users/': {
+      id: '/_authenticated/users/'
+      path: '/users'
+      fullPath: '/users/'
+      preLoaderRoute: typeof AuthenticatedUsersIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
     '/api/public/health': {
       id: '/api/public/health'
@@ -335,21 +341,45 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAuditRoute: typeof AuthenticatedAuditRoute
+  AuthenticatedDesignSystemRoute: typeof AuthenticatedDesignSystemRoute
+  AuthenticatedFacilitiesRoute: typeof AuthenticatedFacilitiesRoute
+  AuthenticatedMaintenanceRoute: typeof AuthenticatedMaintenanceRoute
+  AuthenticatedMovementsRoute: typeof AuthenticatedMovementsRoute
+  AuthenticatedReportsRoute: typeof AuthenticatedReportsRoute
+  AuthenticatedSettingsRoute: typeof AuthenticatedSettingsRoute
+  AuthenticatedVehiclesRoute: typeof AuthenticatedVehiclesRoute
+  AuthenticatedIndexRoute: typeof AuthenticatedIndexRoute
+  AuthenticatedFieldActivityRoute: typeof AuthenticatedFieldActivityRoute
+  AuthenticatedFieldProfileRoute: typeof AuthenticatedFieldProfileRoute
+  AuthenticatedFieldVehiclesRoute: typeof AuthenticatedFieldVehiclesRoute
+  AuthenticatedFieldIndexRoute: typeof AuthenticatedFieldIndexRoute
+  AuthenticatedUsersIndexRoute: typeof AuthenticatedUsersIndexRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAuditRoute: AuthenticatedAuditRoute,
+  AuthenticatedDesignSystemRoute: AuthenticatedDesignSystemRoute,
+  AuthenticatedFacilitiesRoute: AuthenticatedFacilitiesRoute,
+  AuthenticatedMaintenanceRoute: AuthenticatedMaintenanceRoute,
+  AuthenticatedMovementsRoute: AuthenticatedMovementsRoute,
+  AuthenticatedReportsRoute: AuthenticatedReportsRoute,
+  AuthenticatedSettingsRoute: AuthenticatedSettingsRoute,
+  AuthenticatedVehiclesRoute: AuthenticatedVehiclesRoute,
+  AuthenticatedIndexRoute: AuthenticatedIndexRoute,
+  AuthenticatedFieldActivityRoute: AuthenticatedFieldActivityRoute,
+  AuthenticatedFieldProfileRoute: AuthenticatedFieldProfileRoute,
+  AuthenticatedFieldVehiclesRoute: AuthenticatedFieldVehiclesRoute,
+  AuthenticatedFieldIndexRoute: AuthenticatedFieldIndexRoute,
+  AuthenticatedUsersIndexRoute: AuthenticatedUsersIndexRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
-  IndexRoute: IndexRoute,
-  AuditRoute: AuditRoute,
-  DesignSystemRoute: DesignSystemRoute,
-  FacilitiesRoute: FacilitiesRoute,
-  MaintenanceRoute: MaintenanceRoute,
-  MovementsRoute: MovementsRoute,
-  ReportsRoute: ReportsRoute,
-  SettingsRoute: SettingsRoute,
-  UsersRoute: UsersRoute,
-  VehiclesRoute: VehiclesRoute,
-  FieldActivityRoute: FieldActivityRoute,
-  FieldProfileRoute: FieldProfileRoute,
-  FieldVehiclesRoute: FieldVehiclesRoute,
-  FieldIndexRoute: FieldIndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   ApiPublicHealthRoute: ApiPublicHealthRoute,
 }
 export const routeTree = rootRouteImport

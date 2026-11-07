@@ -1,0 +1,46 @@
+# Fleetwize database (Milestone 2)
+
+Managed PostgreSQL on Lovable Cloud. Migrations live in `drizzle/migrations/` and are applied by Lovable.
+
+## Access model
+
+| Concept | Where | Notes |
+|---|---|---|
+| System Admin (global) | `user_roles` (`app_role = system_admin`) | Override across all facilities. First account created is bootstrapped as System Admin (provisional P-11). |
+| Facility role | `user_facilities` (`user_id`, `facility_id`, `role`) | One row per user per facility; a user may hold a different role at each facility. Roles: Vehicle Analyst, Vehicle Admin, Vehicle Manager. |
+| Account status | `profiles.status` | Deactivated users lose all access immediately (every check calls `is_active_user`). |
+
+Access-check functions (used by every policy): `is_active_user`, `is_system_admin`, `facility_role_of`, `has_facility_access`, `has_facility_role`, `can_view_user`.
+
+**Clients can only read.** Every table grants signed-in users `SELECT` filtered by facility scope. All writes (check-in, handover, return, ownership/facility transfer, reversal, maintenance actions, user admin) go through server-side database functions added in Milestones 3–7, which re-check permission and current state and write the audit event in the same transaction.
+
+## Tables
+
+| Table | Purpose | Visibility |
+|---|---|---|
+| `profiles` | Name, email, phone, account status | Self, System Admins, managers/admins at a shared facility |
+| `user_roles` | Global System Admin role | Self, System Admins |
+| `facilities` | Code, name, address, time zone, capacity, active/archived | Assigned users, System Admins |
+| `user_facilities` | Per-facility role assignment | Self, that facility's managers/admins, System Admins |
+| `vehicles` | Identity (registration, VIN), facility, operational status, **legal owner** and **current custodian** (separate), optimistic `version` | Facility scope |
+| `movements` | Check-in, temporary handover, return, permanent ownership transfer, facility transfer, reversal. `related_movement_id` links returns→handovers and reversals→originals. `client_txn_id` is the offline idempotency key. **Append-only.** | Source or destination facility scope |
+| `maintenance_work_orders` | Issue, category, priority, status, assignee/vendor, costs (NGN, numeric), dates, completion | Facility scope |
+| `maintenance_events` | Status-change and note history. **Append-only.** | Facility scope |
+| `attachments` | File metadata (files go to private storage, ≤25 MB) | Facility scope |
+| `audit_events` | Actor, action, record, facility, outcome, reason, before/after. **Append-only.** | Facility managers/admins, System Admins |
+
+## Rules enforced in the database
+
+- Registration numbers are unique ignoring case and punctuation; VINs unique ignoring case.
+- Movements, maintenance events and audit events reject UPDATE and DELETE for everyone (verified).
+- Maintenance lifecycle (D-004): Reported → Scheduled → In progress → Completed → Closed; Cancelled only before completion. Skipping steps is rejected (verified).
+- Open High/Critical work orders default to `blocks_availability = true` (provisional P-03).
+- Users cannot change their own account status or email.
+
+## Health
+
+`GET /api/public/health` → `{ status, database, latency_ms, checked_at }`. Returns 503 when the database is unreachable.
+
+## Seed data
+
+3 facilities, 8 vehicles, 13 movements, 5 work orders with history, 7 audit events (`source = 'seed'`). Illustrative only.

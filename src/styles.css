@@ -45,6 +45,7 @@
 
   --color-brand: var(--brand);
   --color-brand-foreground: var(--brand-foreground);
+  --color-brand-teal: var(--brand-teal);
   --color-surface: var(--surface);
 
   --color-success: var(--success);
@@ -84,6 +85,7 @@
   /* Brand */
   --brand: oklch(0.288 0.064 256.5); /* navy #142B4A */
   --brand-foreground: oklch(0.985 0.003 258);
+  --brand-teal: oklch(0.761 0.155 167.3); /* logo teal #04D09D */
 
   /* Surfaces & text */
   --background: oklch(0.975 0.005 258.3); /* canvas #F5F7FA */

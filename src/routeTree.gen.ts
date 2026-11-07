@@ -23,6 +23,7 @@ import { Route as FieldIndexRouteImport } from './routes/field.index'
 import { Route as FieldActivityRouteImport } from './routes/field.activity'
 import { Route as FieldProfileRouteImport } from './routes/field.profile'
 import { Route as FieldVehiclesRouteImport } from './routes/field.vehicles'
+import { Route as ApiPublicHealthRouteImport } from './routes/api/public/health'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -94,6 +95,11 @@ const FieldVehiclesRoute = FieldVehiclesRouteImport.update({
   path: '/field/vehicles',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicHealthRoute = ApiPublicHealthRouteImport.update({
+  id: '/api/public/health',
+  path: '/api/public/health',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -110,6 +116,7 @@ export interface FileRoutesByFullPath {
   '/field/profile': typeof FieldProfileRoute
   '/field/vehicles': typeof FieldVehiclesRoute
   '/field/': typeof FieldIndexRoute
+  '/api/public/health': typeof ApiPublicHealthRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -126,6 +133,7 @@ export interface FileRoutesByTo {
   '/field/profile': typeof FieldProfileRoute
   '/field/vehicles': typeof FieldVehiclesRoute
   '/field': typeof FieldIndexRoute
+  '/api/public/health': typeof ApiPublicHealthRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -143,6 +151,7 @@ export interface FileRoutesById {
   '/field/profile': typeof FieldProfileRoute
   '/field/vehicles': typeof FieldVehiclesRoute
   '/field/': typeof FieldIndexRoute
+  '/api/public/health': typeof ApiPublicHealthRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -161,6 +170,7 @@ export interface FileRouteTypes {
     | '/field/profile'
     | '/field/vehicles'
     | '/field/'
+    | '/api/public/health'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -177,6 +187,7 @@ export interface FileRouteTypes {
     | '/field/profile'
     | '/field/vehicles'
     | '/field'
+    | '/api/public/health'
   id:
     | '__root__'
     | '/'
@@ -193,6 +204,7 @@ export interface FileRouteTypes {
     | '/field/profile'
     | '/field/vehicles'
     | '/field/'
+    | '/api/public/health'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -210,6 +222,7 @@ export interface RootRouteChildren {
   FieldProfileRoute: typeof FieldProfileRoute
   FieldVehiclesRoute: typeof FieldVehiclesRoute
   FieldIndexRoute: typeof FieldIndexRoute
+  ApiPublicHealthRoute: typeof ApiPublicHealthRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -312,6 +325,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FieldVehiclesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/health': {
+      id: '/api/public/health'
+      path: '/api/public/health'
+      fullPath: '/api/public/health'
+      preLoaderRoute: typeof ApiPublicHealthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -330,6 +350,7 @@ const rootRouteChildren: RootRouteChildren = {
   FieldProfileRoute: FieldProfileRoute,
   FieldVehiclesRoute: FieldVehiclesRoute,
   FieldIndexRoute: FieldIndexRoute,
+  ApiPublicHealthRoute: ApiPublicHealthRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

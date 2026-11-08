@@ -47,6 +47,8 @@ export function describeAuthError(message: string | undefined): string {
   return "We couldn't sign you in. Please try again.";
 }
 
+const REDIRECT_KEY = "fleetwize.postSignIn";
+
 type Mode = "sign-in" | "forgot" | "forgot-sent";
 
 function AuthPage() {
@@ -63,21 +65,28 @@ function AuthPage() {
   const [needsSetup, setNeedsSetup] = useState(false);
 
   const goIn = async () => {
+    const stored = window.sessionStorage.getItem(REDIRECT_KEY);
+    window.sessionStorage.removeItem(REDIRECT_KEY);
     await queryClient.invalidateQueries({ queryKey: meQueryOptions.queryKey });
-    await navigate({ to: safeRedirect(redirect), replace: true });
+    await navigate({ to: safeRedirect(redirect ?? stored), replace: true });
   };
 
-  // Already signed in → straight to the app. Also learn whether first-time setup is still open.
+  // Already signed in (or just back from Google) → straight to the app.
+  // Also learn whether first-time setup is still open.
   useEffect(() => {
     let cancelled = false;
     void supabase.auth.getSession().then(({ data }) => {
       if (!cancelled && data.session) void goIn();
+    });
+    const { data: sub } = supabase.auth.onAuthStateChange((event, session) => {
+      if (event === "SIGNED_IN" && session && !cancelled) void goIn();
     });
     fetchSetup()
       .then((r) => !cancelled && setNeedsSetup(r.needsSetup))
       .catch(() => undefined);
     return () => {
       cancelled = true;
+      sub.subscription.unsubscribe();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -89,20 +98,22 @@ function AuthPage() {
     const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
     setBusy(null);
     if (error) return setError(describeAuthError(error.message));
-    await goIn();
+    // The sign-in listener above navigates into the app.
   }
 
   async function onGoogle() {
     setError(null);
     setBusy("google");
-    const result = await lovable.auth.signInWithOAuth("google", { redirect_uri: window.location.origin });
+    // Return to this public page; the destination is restored once the session exists.
+    if (redirect) window.sessionStorage.setItem(REDIRECT_KEY, redirect);
+    const result = await lovable.auth.signInWithOAuth("google", { redirect_uri: `${window.location.origin}/auth` });
     if (result.error) {
       setBusy(null);
       return setError(describeAuthError(result.error.message));
     }
     if (result.redirected) return;
     setBusy(null);
-    await goIn();
+    // Session is set; the sign-in listener navigates into the app.
   }
 
   async function onForgot(e: FormEvent) {

@@ -2,7 +2,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { AlertCircle, ArrowLeft, Loader2, MailCheck, ShieldCheck } from "lucide-react";
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { z } from "zod";
 
 import { GoogleButton } from "@/components/fleet/GoogleButton";
@@ -64,7 +64,10 @@ function AuthPage() {
   const [error, setError] = useState<string | null>(null);
   const [needsSetup, setNeedsSetup] = useState(false);
 
+  const going = useRef(false);
   const goIn = async () => {
+    if (going.current) return;
+    going.current = true;
     const stored = window.sessionStorage.getItem(REDIRECT_KEY);
     window.sessionStorage.removeItem(REDIRECT_KEY);
     await queryClient.invalidateQueries({ queryKey: meQueryOptions.queryKey });

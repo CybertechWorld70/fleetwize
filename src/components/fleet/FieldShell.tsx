@@ -6,6 +6,7 @@ import { needsSyncAttention } from "@/lib/domain";
 import { SAMPLE_DRAFTS } from "@/lib/sample-data";
 import { cn } from "@/lib/utils";
 
+import { AccessGate } from "./AccessGate";
 import { useFacilityScope } from "./facility-scope";
 import { Wordmark } from "./Wordmark";
 
@@ -40,6 +41,14 @@ export function SyncBanner() {
 
 /** Phone-first shell for Vehicle Analysts (D-002). */
 export function FieldShell({ children, title }: { children: ReactNode; title?: string }) {
+  return (
+    <AccessGate>
+      <FieldFrame title={title}>{children}</FieldFrame>
+    </AccessGate>
+  );
+}
+
+function FieldFrame({ children, title }: { children: ReactNode; title?: string }) {
   const { scope, facilities } = useFacilityScope();
   const facility = facilities.find((f) => f.id === scope) ?? facilities[0];
 

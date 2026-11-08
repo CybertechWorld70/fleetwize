@@ -2,6 +2,7 @@ import { Link, useNavigate } from "@tanstack/react-router";
 import {
   ArrowLeftRight,
   Bell,
+  LogOut,
   Building2,
   ClipboardList,
   FileBarChart,
@@ -19,6 +20,14 @@ import {
 import { useState, type ReactNode } from "react";
 
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -30,9 +39,13 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { canSeeArea, type Area } from "@/lib/access";
+import { ROLE_LABEL } from "@/lib/domain";
+import { initialsOf } from "@/lib/session";
 import { cn } from "@/lib/utils";
 
-import { useFacilityScope } from "./facility-scope";
+import { AccessGate, useSignOut } from "./AccessGate";
+import { useFacilityScope, useMe } from "./facility-scope";
 import { Wordmark } from "./Wordmark";
 
 type NavTo =
@@ -46,32 +59,36 @@ type NavTo =
   | "/audit"
   | "/settings";
 
-const NAV: { group: string; items: { to: NavTo; label: string; icon: typeof Truck }[] }[] = [
+const NAV: { group: string; items: { to: NavTo; area: Area; label: string; icon: typeof Truck }[] }[] = [
   {
     group: "Operations",
     items: [
-      { to: "/", label: "Overview", icon: LayoutDashboard },
-      { to: "/vehicles", label: "Vehicles", icon: Truck },
-      { to: "/movements", label: "Movements", icon: ArrowLeftRight },
-      { to: "/maintenance", label: "Maintenance", icon: Wrench },
-      { to: "/facilities", label: "Facilities", icon: Building2 },
+      { to: "/", area: "overview", label: "Overview", icon: LayoutDashboard },
+      { to: "/vehicles", area: "vehicles", label: "Vehicles", icon: Truck },
+      { to: "/movements", area: "movements", label: "Movements", icon: ArrowLeftRight },
+      { to: "/maintenance", area: "maintenance", label: "Maintenance", icon: Wrench },
+      { to: "/facilities", area: "facilities", label: "Facilities", icon: Building2 },
     ],
   },
   {
     group: "Administration",
     items: [
-      { to: "/users", label: "Users & Roles", icon: Users },
-      { to: "/reports", label: "Reports", icon: FileBarChart },
-      { to: "/audit", label: "Audit Log", icon: ClipboardList },
-      { to: "/settings", label: "Settings", icon: Settings },
+      { to: "/users", area: "users", label: "Users & Roles", icon: Users },
+      { to: "/reports", area: "reports", label: "Reports", icon: FileBarChart },
+      { to: "/audit", area: "audit", label: "Audit Log", icon: ClipboardList },
+      { to: "/settings", area: "settings", label: "Settings", icon: Settings },
     ],
   },
 ];
 
 function NavList({ compact = false, onNavigate }: { compact?: boolean; onNavigate?: () => void }) {
+  const me = useMe();
+  const groups = NAV.map((g) => ({ ...g, items: g.items.filter((i) => canSeeArea(me, i.area)) })).filter(
+    (g) => g.items.length > 0,
+  );
   return (
     <nav className="flex flex-1 flex-col gap-6 overflow-y-auto px-3 py-4">
-      {NAV.map((g) => (
+      {groups.map((g) => (
         <div key={g.group}>
           <p
             className={cn(
@@ -126,14 +143,14 @@ function SidebarFooter({ compact = false }: { compact?: boolean }) {
         <span className={cn(compact && "md:sr-only lg:not-sr-only")}>Design system</span>
       </Link>
       <p className={cn("px-3 pt-2 text-[0.6875rem] text-sidebar-muted", compact && "md:hidden lg:block")}>
-        Milestone 2 · database ready
+        Milestone 3 · sign-in live
       </p>
     </div>
   );
 }
 
 function FacilitySelect() {
-  const { scope, setScope, facilities } = useFacilityScope();
+  const { scope, setScope, facilities, me } = useFacilityScope();
   return (
     <Select value={scope} onValueChange={setScope}>
       <SelectTrigger className="h-9 w-[200px] gap-2" aria-label="Facility scope">
@@ -141,7 +158,7 @@ function FacilitySelect() {
         <SelectValue />
       </SelectTrigger>
       <SelectContent>
-        <SelectItem value="all">All assigned facilities</SelectItem>
+        <SelectItem value="all">{me?.isSystemAdmin ? "All facilities" : "All assigned facilities"}</SelectItem>
         <SelectSeparator />
         {facilities.map((f) => (
           <SelectItem key={f.id} value={f.id}>
@@ -177,7 +194,62 @@ function GlobalSearch() {
   );
 }
 
+function UserMenu() {
+  const me = useMe();
+  const signOut = useSignOut();
+  const roles = me.isSystemAdmin
+    ? [ROLE_LABEL.system_admin]
+    : [...new Set(me.assignments.map((a) => ROLE_LABEL[a.role]))];
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <button
+          type="button"
+          className="rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          aria-label={`Account menu for ${me.fullName}`}
+        >
+          <Avatar className="size-9">
+            <AvatarFallback className="bg-accent text-xs font-semibold text-accent-foreground">
+              {initialsOf(me.fullName)}
+            </AvatarFallback>
+          </Avatar>
+        </button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end" className="w-64">
+        <DropdownMenuLabel className="font-normal">
+          <p className="truncate font-semibold">{me.fullName}</p>
+          <p className="truncate text-xs text-muted-foreground">{me.email}</p>
+          <p className="mt-1 text-xs text-muted-foreground">{roles.join(" · ")}</p>
+        </DropdownMenuLabel>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem asChild>
+          <Link to="/settings">
+            <Settings /> Profile & settings
+          </Link>
+        </DropdownMenuItem>
+        <DropdownMenuItem asChild>
+          <Link to="/field">
+            <Smartphone /> Field app (phone)
+          </Link>
+        </DropdownMenuItem>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem onSelect={() => void signOut()}>
+          <LogOut /> Sign out
+        </DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
+
 export function AppShell({ children }: { children: ReactNode }) {
+  return (
+    <AccessGate>
+      <AppShellFrame>{children}</AppShellFrame>
+    </AccessGate>
+  );
+}
+
+function AppShellFrame({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
   const { scopeLabel } = useFacilityScope();
 
@@ -229,11 +301,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           <Button variant="ghost" size="icon" aria-label="Notifications">
             <Bell />
           </Button>
-          <Avatar className="size-9">
-            <AvatarFallback className="bg-accent text-xs font-semibold text-accent-foreground">
-              AB
-            </AvatarFallback>
-          </Avatar>
+          <UserMenu />
         </div>
       </header>
 

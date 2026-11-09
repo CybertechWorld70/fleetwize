@@ -2,10 +2,13 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Building2, HelpCircle, LayoutDashboard, LogOut } from "lucide-react";
 
 import { FieldShell } from "@/components/fleet/FieldShell";
-import { useFacilityScope } from "@/components/fleet/facility-scope";
+import { useSignOut } from "@/components/fleet/AccessGate";
+import { useFacilityScope, useMe } from "@/components/fleet/facility-scope";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { ROLE_LABEL } from "@/lib/domain";
+import { initialsOf } from "@/lib/session";
 
 export const Route = createFileRoute("/_authenticated/field/profile")({
   head: () => ({
@@ -22,18 +25,33 @@ export const Route = createFileRoute("/_authenticated/field/profile")({
 });
 
 function FieldProfile() {
-  const { scope, setScope, facilities } = useFacilityScope();
-  const value = scope === "all" ? (facilities[0]?.id ?? "") : scope;
-
   return (
     <FieldShell title="Profile">
+      <FieldProfileContent />
+    </FieldShell>
+  );
+}
+
+function FieldProfileContent() {
+  const me = useMe();
+  const signOut = useSignOut();
+  const { scope, setScope, facilities } = useFacilityScope();
+  const value = scope === "all" ? (facilities[0]?.id ?? "") : scope;
+  const current = facilities.find((f) => f.id === value);
+  const roleLabel = current?.role ? ROLE_LABEL[current.role] : me.isSystemAdmin ? ROLE_LABEL.system_admin : "";
+
+  return (
+    <>
       <div className="flex items-center gap-4 rounded-xl border bg-card p-4">
         <Avatar className="size-14">
-          <AvatarFallback className="bg-accent text-base font-semibold text-accent-foreground">IO</AvatarFallback>
+          <AvatarFallback className="bg-accent text-base font-semibold text-accent-foreground">
+            {initialsOf(me.fullName)}
+          </AvatarFallback>
         </Avatar>
         <div>
-          <p className="text-base font-semibold">Ifeoma Obi</p>
-          <p className="text-sm text-muted-foreground">Vehicle Analyst</p>
+          <p className="text-base font-semibold">{me.fullName}</p>
+          <p className="text-sm text-muted-foreground">{me.email}</p>
+          {roleLabel && <p className="text-xs text-muted-foreground">{roleLabel}{current ? ` at ${current.name}` : ""}</p>}
         </div>
       </div>
 
@@ -65,10 +83,10 @@ function FieldProfile() {
         <Button variant="outline" size="touch" className="w-full justify-start">
           <HelpCircle /> Help & support
         </Button>
-        <Button variant="ghost" size="touch" className="w-full justify-start text-danger" disabled>
+        <Button variant="ghost" size="touch" className="w-full justify-start text-danger" onClick={() => void signOut()}>
           <LogOut /> Sign out
         </Button>
       </div>
-    </FieldShell>
+    </>
   );
 }

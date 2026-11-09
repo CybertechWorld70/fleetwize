@@ -37,7 +37,7 @@ import {
 import { ACCOUNT_STATUS, ROLE_LABEL } from "@/lib/domain";
 import { formatDateTime } from "@/lib/format";
 import { resendInvite, setAccountActive } from "@/lib/users.functions";
-import { userDetailQueryOptions, type DirectoryUser } from "@/lib/users.queries";
+import { userDetailQueryOptions, type DirectoryUser, type UserAuditEntry } from "@/lib/users.queries";
 
 export const Route = createFileRoute("/_authenticated/users/$userId")({
   head: () => ({
@@ -102,7 +102,7 @@ function UserBody({
   audit,
 }: {
   user: DirectoryUser;
-  audit: Awaited<ReturnType<NonNullable<ReturnType<typeof userDetailQueryOptions>["queryFn"]>>>["audit"];
+  audit: UserAuditEntry[];
 }) {
   const me = useMe();
   const queryClient = useQueryClient();

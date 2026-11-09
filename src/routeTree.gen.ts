@@ -27,6 +27,7 @@ import { Route as AuthenticatedFieldActivityRouteImport } from './routes/_authen
 import { Route as AuthenticatedFieldProfileRouteImport } from './routes/_authenticated/field.profile'
 import { Route as AuthenticatedFieldVehiclesRouteImport } from './routes/_authenticated/field.vehicles'
 import { Route as AuthenticatedUsersIndexRouteImport } from './routes/_authenticated/users.index'
+import { Route as AuthenticatedUsersUserIdRouteImport } from './routes/_authenticated/users.$userId'
 import { Route as ApiPublicHealthRouteImport } from './routes/api/public/health'
 
 const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
@@ -123,6 +124,12 @@ const AuthenticatedUsersIndexRoute = AuthenticatedUsersIndexRouteImport.update({
   path: '/users/',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedUsersUserIdRoute =
+  AuthenticatedUsersUserIdRouteImport.update({
+    id: '/users/$userId',
+    path: '/users/$userId',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const ApiPublicHealthRoute = ApiPublicHealthRouteImport.update({
   id: '/api/public/health',
   path: '/api/public/health',
@@ -145,6 +152,7 @@ export interface FileRoutesByFullPath {
   '/field/activity': typeof AuthenticatedFieldActivityRoute
   '/field/profile': typeof AuthenticatedFieldProfileRoute
   '/field/vehicles': typeof AuthenticatedFieldVehiclesRoute
+  '/users/$userId': typeof AuthenticatedUsersUserIdRoute
   '/api/public/health': typeof ApiPublicHealthRoute
   '/field/': typeof AuthenticatedFieldIndexRoute
   '/users/': typeof AuthenticatedUsersIndexRoute
@@ -165,6 +173,7 @@ export interface FileRoutesByTo {
   '/field/activity': typeof AuthenticatedFieldActivityRoute
   '/field/profile': typeof AuthenticatedFieldProfileRoute
   '/field/vehicles': typeof AuthenticatedFieldVehiclesRoute
+  '/users/$userId': typeof AuthenticatedUsersUserIdRoute
   '/api/public/health': typeof ApiPublicHealthRoute
   '/field': typeof AuthenticatedFieldIndexRoute
   '/users': typeof AuthenticatedUsersIndexRoute
@@ -187,6 +196,7 @@ export interface FileRoutesById {
   '/_authenticated/field/activity': typeof AuthenticatedFieldActivityRoute
   '/_authenticated/field/profile': typeof AuthenticatedFieldProfileRoute
   '/_authenticated/field/vehicles': typeof AuthenticatedFieldVehiclesRoute
+  '/_authenticated/users/$userId': typeof AuthenticatedUsersUserIdRoute
   '/api/public/health': typeof ApiPublicHealthRoute
   '/_authenticated/field/': typeof AuthenticatedFieldIndexRoute
   '/_authenticated/users/': typeof AuthenticatedUsersIndexRoute
@@ -209,6 +219,7 @@ export interface FileRouteTypes {
     | '/field/activity'
     | '/field/profile'
     | '/field/vehicles'
+    | '/users/$userId'
     | '/api/public/health'
     | '/field/'
     | '/users/'
@@ -229,6 +240,7 @@ export interface FileRouteTypes {
     | '/field/activity'
     | '/field/profile'
     | '/field/vehicles'
+    | '/users/$userId'
     | '/api/public/health'
     | '/field'
     | '/users'
@@ -250,6 +262,7 @@ export interface FileRouteTypes {
     | '/_authenticated/field/activity'
     | '/_authenticated/field/profile'
     | '/_authenticated/field/vehicles'
+    | '/_authenticated/users/$userId'
     | '/api/public/health'
     | '/_authenticated/field/'
     | '/_authenticated/users/'
@@ -391,6 +404,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedUsersIndexRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/users/$userId': {
+      id: '/_authenticated/users/$userId'
+      path: '/users/$userId'
+      fullPath: '/users/$userId'
+      preLoaderRoute: typeof AuthenticatedUsersUserIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/api/public/health': {
       id: '/api/public/health'
       path: '/api/public/health'
@@ -414,6 +434,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedFieldActivityRoute: typeof AuthenticatedFieldActivityRoute
   AuthenticatedFieldProfileRoute: typeof AuthenticatedFieldProfileRoute
   AuthenticatedFieldVehiclesRoute: typeof AuthenticatedFieldVehiclesRoute
+  AuthenticatedUsersUserIdRoute: typeof AuthenticatedUsersUserIdRoute
   AuthenticatedFieldIndexRoute: typeof AuthenticatedFieldIndexRoute
   AuthenticatedUsersIndexRoute: typeof AuthenticatedUsersIndexRoute
 }
@@ -431,6 +452,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedFieldActivityRoute: AuthenticatedFieldActivityRoute,
   AuthenticatedFieldProfileRoute: AuthenticatedFieldProfileRoute,
   AuthenticatedFieldVehiclesRoute: AuthenticatedFieldVehiclesRoute,
+  AuthenticatedUsersUserIdRoute: AuthenticatedUsersUserIdRoute,
   AuthenticatedFieldIndexRoute: AuthenticatedFieldIndexRoute,
   AuthenticatedUsersIndexRoute: AuthenticatedUsersIndexRoute,
 }

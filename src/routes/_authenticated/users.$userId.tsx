@@ -243,14 +243,14 @@ function UserBody({
                       {e.after && "role" in e.after && (
                         <span className="text-muted-foreground">
                           {" "}
-                          · {ROLE_LABEL[e.after.role as FacilityRole] ?? String(e.after.role)} at {String(e.after.facility)}
+                          · {ROLE_LABEL[e.after["role"] as FacilityRole] ?? String(e.after["role"])} at {String(e.after["facility"])}
                         </span>
                       )}
                       {!e.after && e.before && "role" in e.before && (
                         <span className="text-muted-foreground">
                           {" "}
-                          · was {ROLE_LABEL[e.before.role as FacilityRole] ?? String(e.before.role)} at{" "}
-                          {String(e.before.facility)}
+                          · was {ROLE_LABEL[e.before["role"] as FacilityRole] ?? String(e.before["role"])} at{" "}
+                          {String(e.before["facility"])}
                         </span>
                       )}
                     </p>

@@ -102,7 +102,7 @@ export const setAccountActive = createServerFn({ method: "POST" })
     const r = await context.supabase.rpc("admin_set_account_status", {
       _user: data.userId,
       _active: data.active,
-      _reason: data.reason ?? undefined,
+      ...(data.reason ? { _reason: data.reason } : {}),
     });
     if (r.error) throw new Error(friendly(r.error.message, "Could not change this account"));
 

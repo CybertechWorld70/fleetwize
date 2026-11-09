@@ -101,7 +101,7 @@ function ResetPasswordPage() {
     }
     setPhase("done");
     await queryClient.invalidateQueries({ queryKey: meQueryOptions.queryKey });
-    window.setTimeout(() => void navigate({ to: "/", replace: true }), 1200);
+    window.setTimeout(() => void navigate({ to: "/overview", replace: true }), 1200);
   }
 
   const title = kind === "invite" ? "Welcome to Fleetwize" : "Choose a new password";

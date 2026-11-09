@@ -76,7 +76,7 @@ function FieldProfileContent() {
 
       <div className="space-y-2">
         <Button variant="outline" size="touch" className="w-full justify-start" asChild>
-          <Link to="/">
+          <Link to="/overview">
             <LayoutDashboard /> Open web workspace
           </Link>
         </Button>

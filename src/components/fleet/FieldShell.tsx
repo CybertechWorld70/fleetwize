@@ -43,7 +43,7 @@ export function SyncBanner() {
 export function FieldShell({ children, title }: { children: ReactNode; title?: string }) {
   return (
     <AccessGate>
-      <FieldFrame title={title}>{children}</FieldFrame>
+      <FieldFrame {...(title ? { title } : {})}>{children}</FieldFrame>
     </AccessGate>
   );
 }

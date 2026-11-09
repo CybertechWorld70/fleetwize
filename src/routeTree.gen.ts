@@ -9,16 +9,17 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SetupRouteImport } from './routes/setup'
-import { Route as AuthenticatedIndexRouteImport } from './routes/_authenticated/index'
 import { Route as AuthenticatedAuditRouteImport } from './routes/_authenticated/audit'
 import { Route as AuthenticatedDesignSystemRouteImport } from './routes/_authenticated/design-system'
 import { Route as AuthenticatedFacilitiesRouteImport } from './routes/_authenticated/facilities'
 import { Route as AuthenticatedMaintenanceRouteImport } from './routes/_authenticated/maintenance'
 import { Route as AuthenticatedMovementsRouteImport } from './routes/_authenticated/movements'
+import { Route as AuthenticatedOverviewRouteImport } from './routes/_authenticated/overview'
 import { Route as AuthenticatedReportsRouteImport } from './routes/_authenticated/reports'
 import { Route as AuthenticatedSettingsRouteImport } from './routes/_authenticated/settings'
 import { Route as AuthenticatedVehiclesRouteImport } from './routes/_authenticated/vehicles'
@@ -27,8 +28,14 @@ import { Route as AuthenticatedFieldActivityRouteImport } from './routes/_authen
 import { Route as AuthenticatedFieldProfileRouteImport } from './routes/_authenticated/field.profile'
 import { Route as AuthenticatedFieldVehiclesRouteImport } from './routes/_authenticated/field.vehicles'
 import { Route as AuthenticatedUsersIndexRouteImport } from './routes/_authenticated/users.index'
+import { Route as AuthenticatedUsersUserIdRouteImport } from './routes/_authenticated/users.$userId'
 import { Route as ApiPublicHealthRouteImport } from './routes/api/public/health'
 
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
   id: '/_authenticated',
   getParentRoute: () => rootRouteImport,
@@ -47,11 +54,6 @@ const SetupRoute = SetupRouteImport.update({
   id: '/setup',
   path: '/setup',
   getParentRoute: () => rootRouteImport,
-} as any)
-const AuthenticatedIndexRoute = AuthenticatedIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedAuditRoute = AuthenticatedAuditRouteImport.update({
   id: '/audit',
@@ -78,6 +80,11 @@ const AuthenticatedMaintenanceRoute =
 const AuthenticatedMovementsRoute = AuthenticatedMovementsRouteImport.update({
   id: '/movements',
   path: '/movements',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedOverviewRoute = AuthenticatedOverviewRouteImport.update({
+  id: '/overview',
+  path: '/overview',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedReportsRoute = AuthenticatedReportsRouteImport.update({
@@ -123,6 +130,12 @@ const AuthenticatedUsersIndexRoute = AuthenticatedUsersIndexRouteImport.update({
   path: '/users/',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedUsersUserIdRoute =
+  AuthenticatedUsersUserIdRouteImport.update({
+    id: '/users/$userId',
+    path: '/users/$userId',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const ApiPublicHealthRoute = ApiPublicHealthRouteImport.update({
   id: '/api/public/health',
   path: '/api/public/health',
@@ -130,7 +143,7 @@ const ApiPublicHealthRoute = ApiPublicHealthRouteImport.update({
 } as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof AuthenticatedIndexRoute
+  '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/reset-password': typeof ResetPasswordRoute
   '/setup': typeof SetupRoute
@@ -139,17 +152,20 @@ export interface FileRoutesByFullPath {
   '/facilities': typeof AuthenticatedFacilitiesRoute
   '/maintenance': typeof AuthenticatedMaintenanceRoute
   '/movements': typeof AuthenticatedMovementsRoute
+  '/overview': typeof AuthenticatedOverviewRoute
   '/reports': typeof AuthenticatedReportsRoute
   '/settings': typeof AuthenticatedSettingsRoute
   '/vehicles': typeof AuthenticatedVehiclesRoute
   '/field/activity': typeof AuthenticatedFieldActivityRoute
   '/field/profile': typeof AuthenticatedFieldProfileRoute
   '/field/vehicles': typeof AuthenticatedFieldVehiclesRoute
+  '/users/$userId': typeof AuthenticatedUsersUserIdRoute
   '/api/public/health': typeof ApiPublicHealthRoute
   '/field/': typeof AuthenticatedFieldIndexRoute
   '/users/': typeof AuthenticatedUsersIndexRoute
 }
 export interface FileRoutesByTo {
+  '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/reset-password': typeof ResetPasswordRoute
   '/setup': typeof SetupRoute
@@ -158,19 +174,21 @@ export interface FileRoutesByTo {
   '/facilities': typeof AuthenticatedFacilitiesRoute
   '/maintenance': typeof AuthenticatedMaintenanceRoute
   '/movements': typeof AuthenticatedMovementsRoute
+  '/overview': typeof AuthenticatedOverviewRoute
   '/reports': typeof AuthenticatedReportsRoute
   '/settings': typeof AuthenticatedSettingsRoute
   '/vehicles': typeof AuthenticatedVehiclesRoute
-  '/': typeof AuthenticatedIndexRoute
   '/field/activity': typeof AuthenticatedFieldActivityRoute
   '/field/profile': typeof AuthenticatedFieldProfileRoute
   '/field/vehicles': typeof AuthenticatedFieldVehiclesRoute
+  '/users/$userId': typeof AuthenticatedUsersUserIdRoute
   '/api/public/health': typeof ApiPublicHealthRoute
   '/field': typeof AuthenticatedFieldIndexRoute
   '/users': typeof AuthenticatedUsersIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
+  '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
   '/reset-password': typeof ResetPasswordRoute
@@ -180,13 +198,14 @@ export interface FileRoutesById {
   '/_authenticated/facilities': typeof AuthenticatedFacilitiesRoute
   '/_authenticated/maintenance': typeof AuthenticatedMaintenanceRoute
   '/_authenticated/movements': typeof AuthenticatedMovementsRoute
+  '/_authenticated/overview': typeof AuthenticatedOverviewRoute
   '/_authenticated/reports': typeof AuthenticatedReportsRoute
   '/_authenticated/settings': typeof AuthenticatedSettingsRoute
   '/_authenticated/vehicles': typeof AuthenticatedVehiclesRoute
-  '/_authenticated/': typeof AuthenticatedIndexRoute
   '/_authenticated/field/activity': typeof AuthenticatedFieldActivityRoute
   '/_authenticated/field/profile': typeof AuthenticatedFieldProfileRoute
   '/_authenticated/field/vehicles': typeof AuthenticatedFieldVehiclesRoute
+  '/_authenticated/users/$userId': typeof AuthenticatedUsersUserIdRoute
   '/api/public/health': typeof ApiPublicHealthRoute
   '/_authenticated/field/': typeof AuthenticatedFieldIndexRoute
   '/_authenticated/users/': typeof AuthenticatedUsersIndexRoute
@@ -203,17 +222,20 @@ export interface FileRouteTypes {
     | '/facilities'
     | '/maintenance'
     | '/movements'
+    | '/overview'
     | '/reports'
     | '/settings'
     | '/vehicles'
     | '/field/activity'
     | '/field/profile'
     | '/field/vehicles'
+    | '/users/$userId'
     | '/api/public/health'
     | '/field/'
     | '/users/'
   fileRoutesByTo: FileRoutesByTo
   to:
+    | '/'
     | '/auth'
     | '/reset-password'
     | '/setup'
@@ -222,18 +244,20 @@ export interface FileRouteTypes {
     | '/facilities'
     | '/maintenance'
     | '/movements'
+    | '/overview'
     | '/reports'
     | '/settings'
     | '/vehicles'
-    | '/'
     | '/field/activity'
     | '/field/profile'
     | '/field/vehicles'
+    | '/users/$userId'
     | '/api/public/health'
     | '/field'
     | '/users'
   id:
     | '__root__'
+    | '/'
     | '/_authenticated'
     | '/auth'
     | '/reset-password'
@@ -243,19 +267,21 @@ export interface FileRouteTypes {
     | '/_authenticated/facilities'
     | '/_authenticated/maintenance'
     | '/_authenticated/movements'
+    | '/_authenticated/overview'
     | '/_authenticated/reports'
     | '/_authenticated/settings'
     | '/_authenticated/vehicles'
-    | '/_authenticated/'
     | '/_authenticated/field/activity'
     | '/_authenticated/field/profile'
     | '/_authenticated/field/vehicles'
+    | '/_authenticated/users/$userId'
     | '/api/public/health'
     | '/_authenticated/field/'
     | '/_authenticated/users/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
+  IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
@@ -265,6 +291,13 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_authenticated': {
       id: '/_authenticated'
       path: ''
@@ -292,13 +325,6 @@ declare module '@tanstack/react-router' {
       fullPath: '/setup'
       preLoaderRoute: typeof SetupRouteImport
       parentRoute: typeof rootRouteImport
-    }
-    '/_authenticated/': {
-      id: '/_authenticated/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof AuthenticatedIndexRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/audit': {
       id: '/_authenticated/audit'
@@ -333,6 +359,13 @@ declare module '@tanstack/react-router' {
       path: '/movements'
       fullPath: '/movements'
       preLoaderRoute: typeof AuthenticatedMovementsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/overview': {
+      id: '/_authenticated/overview'
+      path: '/overview'
+      fullPath: '/overview'
+      preLoaderRoute: typeof AuthenticatedOverviewRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/reports': {
@@ -391,6 +424,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedUsersIndexRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/users/$userId': {
+      id: '/_authenticated/users/$userId'
+      path: '/users/$userId'
+      fullPath: '/users/$userId'
+      preLoaderRoute: typeof AuthenticatedUsersUserIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/api/public/health': {
       id: '/api/public/health'
       path: '/api/public/health'
@@ -407,13 +447,14 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedFacilitiesRoute: typeof AuthenticatedFacilitiesRoute
   AuthenticatedMaintenanceRoute: typeof AuthenticatedMaintenanceRoute
   AuthenticatedMovementsRoute: typeof AuthenticatedMovementsRoute
+  AuthenticatedOverviewRoute: typeof AuthenticatedOverviewRoute
   AuthenticatedReportsRoute: typeof AuthenticatedReportsRoute
   AuthenticatedSettingsRoute: typeof AuthenticatedSettingsRoute
   AuthenticatedVehiclesRoute: typeof AuthenticatedVehiclesRoute
-  AuthenticatedIndexRoute: typeof AuthenticatedIndexRoute
   AuthenticatedFieldActivityRoute: typeof AuthenticatedFieldActivityRoute
   AuthenticatedFieldProfileRoute: typeof AuthenticatedFieldProfileRoute
   AuthenticatedFieldVehiclesRoute: typeof AuthenticatedFieldVehiclesRoute
+  AuthenticatedUsersUserIdRoute: typeof AuthenticatedUsersUserIdRoute
   AuthenticatedFieldIndexRoute: typeof AuthenticatedFieldIndexRoute
   AuthenticatedUsersIndexRoute: typeof AuthenticatedUsersIndexRoute
 }
@@ -424,13 +465,14 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedFacilitiesRoute: AuthenticatedFacilitiesRoute,
   AuthenticatedMaintenanceRoute: AuthenticatedMaintenanceRoute,
   AuthenticatedMovementsRoute: AuthenticatedMovementsRoute,
+  AuthenticatedOverviewRoute: AuthenticatedOverviewRoute,
   AuthenticatedReportsRoute: AuthenticatedReportsRoute,
   AuthenticatedSettingsRoute: AuthenticatedSettingsRoute,
   AuthenticatedVehiclesRoute: AuthenticatedVehiclesRoute,
-  AuthenticatedIndexRoute: AuthenticatedIndexRoute,
   AuthenticatedFieldActivityRoute: AuthenticatedFieldActivityRoute,
   AuthenticatedFieldProfileRoute: AuthenticatedFieldProfileRoute,
   AuthenticatedFieldVehiclesRoute: AuthenticatedFieldVehiclesRoute,
+  AuthenticatedUsersUserIdRoute: AuthenticatedUsersUserIdRoute,
   AuthenticatedFieldIndexRoute: AuthenticatedFieldIndexRoute,
   AuthenticatedUsersIndexRoute: AuthenticatedUsersIndexRoute,
 }
@@ -439,6 +481,7 @@ const AuthenticatedRouteRouteWithChildren =
   AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
+  IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRoute,
   ResetPasswordRoute: ResetPasswordRoute,

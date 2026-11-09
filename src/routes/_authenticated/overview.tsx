@@ -23,7 +23,7 @@ import {
   vehicleById,
 } from "@/lib/sample-data";
 
-export const Route = createFileRoute("/_authenticated/")({
+export const Route = createFileRoute("/_authenticated/overview")({
   head: () => ({
     meta: [
       { title: "Operations overview — Fleetwize" },

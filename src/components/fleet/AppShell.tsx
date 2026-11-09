@@ -49,7 +49,7 @@ import { useFacilityScope, useMe } from "./facility-scope";
 import { Wordmark } from "./Wordmark";
 
 type NavTo =
-  | "/"
+  | "/overview"
   | "/vehicles"
   | "/movements"
   | "/maintenance"
@@ -63,7 +63,7 @@ const NAV: { group: string; items: { to: NavTo; area: Area; label: string; icon:
   {
     group: "Operations",
     items: [
-      { to: "/", area: "overview", label: "Overview", icon: LayoutDashboard },
+      { to: "/overview", area: "overview", label: "Overview", icon: LayoutDashboard },
       { to: "/vehicles", area: "vehicles", label: "Vehicles", icon: Truck },
       { to: "/movements", area: "movements", label: "Movements", icon: ArrowLeftRight },
       { to: "/maintenance", area: "maintenance", label: "Maintenance", icon: Wrench },
@@ -104,7 +104,7 @@ function NavList({ compact = false, onNavigate }: { compact?: boolean; onNavigat
                 <Link
                   to={to}
                   onClick={onNavigate}
-                  activeOptions={{ exact: to === "/" }}
+                  activeOptions={{ exact: to === "/overview" }}
                   title={label}
                   className={cn(
                     "flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-sidebar-foreground transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
@@ -258,7 +258,7 @@ function AppShellFrame({ children }: { children: ReactNode }) {
       {/* Sidebar: icon rail on tablet, full on desktop */}
       <aside className="fixed inset-y-0 left-0 z-30 hidden flex-col bg-sidebar md:flex md:w-16 lg:w-64">
         <div className="flex h-16 items-center px-4 md:justify-center lg:justify-start lg:px-5">
-          <Link to="/" aria-label="Fleetwize home">
+          <Link to="/overview" aria-label="Fleetwize overview">
             <span className="md:hidden lg:inline">
               <Wordmark inverted />
             </span>

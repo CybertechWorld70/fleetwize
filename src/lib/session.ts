@@ -93,9 +93,12 @@ export async function signOutEverywhere(queryClient: QueryClient) {
   await supabase.auth.signOut();
 }
 
+/** Signed-in home. */
+export const HOME = "/overview";
+
 /** Only same-origin paths are allowed as post-sign-in destinations. */
 export function safeRedirect(target: unknown): string {
-  if (typeof target !== "string") return "/";
+  if (typeof target !== "string" || target === "" || target === "/") return HOME;
   try {
     const url = new URL(target, "http://x.invalid");
     if (url.origin !== "http://x.invalid") {
@@ -103,12 +106,12 @@ export function safeRedirect(target: unknown): string {
       if (typeof window !== "undefined" && url.origin === window.location.origin) {
         return url.pathname + url.search + url.hash;
       }
-      return "/";
+      return HOME;
     }
     const path = url.pathname + url.search + url.hash;
-    if (!path.startsWith("/") || path.startsWith("//") || path.startsWith("/auth")) return "/";
+    if (!path.startsWith("/") || path.startsWith("//") || path.startsWith("/auth") || path === "/") return HOME;
     return path;
   } catch {
-    return "/";
+    return HOME;
   }
 }

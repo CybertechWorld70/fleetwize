@@ -149,7 +149,9 @@ function AuthPage() {
 
       <main className="flex items-center justify-center px-5 py-10 sm:px-10">
         <div className="w-full max-w-sm space-y-7">
-          <FullLogo className="h-11 w-auto" />
+          <Link to="/" aria-label="Fleetwize home" className="inline-block">
+            <FullLogo className="h-11 w-auto" />
+          </Link>
 
           {mode === "sign-in" && (
             <>

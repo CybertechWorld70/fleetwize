@@ -8,6 +8,7 @@ Provisional = adopted from the documented proposals; the product owner may chang
 | D-001 | Backend is Lovable Cloud (managed PostgreSQL, auth, server functions, file storage) instead of a separate NestJS + Prisma API. Business rules are enforced server-side through database policies and server functions. | Approved | Product owner | 2026-11-07 | Replaces handoff §3/§8 architecture. Same entities, rules and endpoints map to server functions. |
 | D-002 | Vehicle Analyst mobile experience is a phone-friendly web app inside this project (`/field`), not React Native/Expo. | Approved | Product owner | 2026-11-07 | Offline drafts use durable browser storage (IndexedDB) with idempotency keys. |
 | D-003 | Open rules use the documented proposals, marked provisional and reviewed each milestone. | Approved | Product owner | 2026-11-07 | See provisional rules below. |
+| D-005 | Sign-in with email + password and Google. Registration is invite-only: public sign-up is switched off; accounts come only from invitations (or the one-time first-admin setup). Uninvited Google accounts are refused. | Approved | Product owner | 2026-11-09 | `/auth` has no sign-up; invitations from Users & roles; `/setup` closes once a System Admin exists. |
 | D-004 | Maintenance lifecycle: Reported → Scheduled → In progress → Completed → Closed; Cancelled allowed from any open state. | Approved | Product owner | 2026-11-07 | Overrides handoff §7.6 status list. |
 
 ## Provisional rules (from documented proposals)
@@ -27,4 +28,7 @@ Provisional = adopted from the documented proposals; the product owner may chang
 | P-11 | The first account ever created becomes System Admin (bootstrap). Everyone after that has no access until assigned to a facility. | PRD §2.3 "bootstrap access" |
 | P-12 | Audit log is visible to Vehicle Managers and Vehicle Admins at the facility, and to System Admins. Analysts do not see it. | Handoff §10 "permission-controlled" |
 | P-13 | System Admin is a global role; Analyst/Admin/Manager are per-facility roles. | Handoff §2, §6.2 |
+| P-15 | User administration: System Admin assigns any facility role and grants/revokes System Admin. A Vehicle Manager invites people and assigns Vehicle Analyst or Vehicle Admin only at facilities they manage, and can deactivate/reactivate only users whose every facility is one they manage (and who are not Managers or System Admins). Vehicle Admins cannot manage users. Nobody changes their own access. Deactivation needs a reason. | PRD §3 RBAC table ("Yes, proposed"/"within allowed roles") |
+| P-16 | Navigation: everyone sees Overview, Vehicles, Movements, Maintenance, Facilities, Settings. Users & roles: Vehicle Managers and System Admins. Reports and Audit log: Vehicle Admins, Vehicle Managers, System Admins. | PRD §3, P-12 |
+| P-17 | Deactivating an account also blocks sign-in (email and Google) and ends active sessions; data access stops immediately. New accounts show as "Invited" until the invitation is accepted. | Handoff §8 "session invalidation on deactivation" |
 | P-14 | Money is stored in Naira (NGN) with two decimals. | Handoff §6.2 "Decimal for money" |

@@ -1,4 +1,4 @@
-# Fleetwize database (Milestone 2)
+# Fleetwize database (Milestones 2–3)
 
 Managed PostgreSQL on Lovable Cloud. Migrations live in `drizzle/migrations/` and are applied by Lovable.
 
@@ -13,6 +13,20 @@ Managed PostgreSQL on Lovable Cloud. Migrations live in `drizzle/migrations/` an
 Access-check functions (used by every policy): `is_active_user`, `is_system_admin`, `facility_role_of`, `has_facility_access`, `has_facility_role`, `can_view_user`.
 
 **Clients can only read.** Every table grants signed-in users `SELECT` filtered by facility scope. All writes (check-in, handover, return, ownership/facility transfer, reversal, maintenance actions, user admin) go through server-side database functions added in Milestones 3–7, which re-check permission and current state and write the audit event in the same transaction.
+
+## User & role administration (Milestone 3)
+
+| Function (callable by signed-in users) | What it does |
+|---|---|
+| `admin_assign_facility_role(user, facility, role)` | Add or change a facility role; audited ("Facility role assigned/changed") |
+| `admin_remove_facility_role(user, facility)` | Deactivate an assignment; audited |
+| `admin_set_account_status(user, active, reason)` | Deactivate (reason required) / reactivate; audited |
+| `admin_set_system_admin(user, grant)` | System Admin only; audited |
+| `admin_check_invite(assignments, make_admin)` / `admin_assert_can_manage_user(user)` | Permission pre-checks before an invitation email is sent |
+
+Rules live in `can_assign_facility_role` and `can_manage_user` (provisional P-15). Nobody can change their own access. Profile status and email can't be changed by direct client updates.
+
+Triggers on sign-in accounts: new accounts get a profile with status `invited` (or `active` if already confirmed); confirming the invitation sets `active` and records "Invitation accepted"; each sign-in updates `last_seen_at`. Public sign-up is disabled (D-005); invitations, resends and sign-in blocking on deactivation run in server functions (`src/lib/users.functions.ts`).
 
 ## Tables
 

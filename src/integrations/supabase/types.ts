@@ -535,6 +535,7 @@ export type Database = {
       vehicles: {
         Row: {
           category: string | null
+          classification: string | null
           colour: string | null
           created_at: string
           created_by: string | null
@@ -560,6 +561,7 @@ export type Database = {
         }
         Insert: {
           category?: string | null
+          classification?: string | null
           colour?: string | null
           created_at?: string
           created_by?: string | null
@@ -585,6 +587,7 @@ export type Database = {
         }
         Update: {
           category?: string | null
+          classification?: string | null
           colour?: string | null
           created_at?: string
           created_by?: string | null
@@ -660,6 +663,10 @@ export type Database = {
         }
         Returns: boolean
       }
+      can_edit_vehicles: {
+        Args: { _facility: string; _uid: string }
+        Returns: boolean
+      }
       can_manage_user: {
         Args: { _actor: string; _target: string }
         Returns: boolean
@@ -700,6 +707,45 @@ export type Database = {
           _to: Database["public"]["Enums"]["maintenance_status"]
         }
         Returns: boolean
+      }
+      normalize_registration: { Args: { _reg: string }; Returns: string }
+      vehicle_assert_unique: {
+        Args: { _exclude: string; _reg: string; _vin: string }
+        Returns: undefined
+      }
+      vehicle_check_duplicates: {
+        Args: { _exclude?: string; _registration: string; _vin: string }
+        Returns: {
+          facility_name: string
+          field: string
+          make: string
+          model: string
+          registration_number: string
+          vehicle_id: string
+          visible: boolean
+        }[]
+      }
+      vehicle_register: { Args: { _data: Json }; Returns: string }
+      vehicle_update: {
+        Args: {
+          _changes: Json
+          _expected_version: number
+          _reason?: string
+          _vehicle: string
+        }
+        Returns: number
+      }
+      vehicle_validate_fields: {
+        Args: {
+          _classification: string
+          _make: string
+          _model: string
+          _odometer: number
+          _reg: string
+          _vin: string
+          _year: number
+        }
+        Returns: undefined
       }
     }
     Enums: {

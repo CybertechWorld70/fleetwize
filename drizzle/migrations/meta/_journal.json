@@ -29,6 +29,13 @@
       "when": 1794081282128,
       "tag": "0003_fleetwize_access_admin",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1794303620767,
+      "tag": "0004_fleetwize_vehicle_register",
+      "breakpoints": true
     }
   ]
 }

@@ -22,13 +22,14 @@ import { Route as AuthenticatedMovementsRouteImport } from './routes/_authentica
 import { Route as AuthenticatedOverviewRouteImport } from './routes/_authenticated/overview'
 import { Route as AuthenticatedReportsRouteImport } from './routes/_authenticated/reports'
 import { Route as AuthenticatedSettingsRouteImport } from './routes/_authenticated/settings'
-import { Route as AuthenticatedVehiclesRouteImport } from './routes/_authenticated/vehicles'
 import { Route as AuthenticatedFieldIndexRouteImport } from './routes/_authenticated/field.index'
 import { Route as AuthenticatedFieldActivityRouteImport } from './routes/_authenticated/field.activity'
 import { Route as AuthenticatedFieldProfileRouteImport } from './routes/_authenticated/field.profile'
 import { Route as AuthenticatedFieldVehiclesRouteImport } from './routes/_authenticated/field.vehicles'
 import { Route as AuthenticatedUsersIndexRouteImport } from './routes/_authenticated/users.index'
 import { Route as AuthenticatedUsersUserIdRouteImport } from './routes/_authenticated/users.$userId'
+import { Route as AuthenticatedVehiclesIndexRouteImport } from './routes/_authenticated/vehicles.index'
+import { Route as AuthenticatedVehiclesVehicleIdRouteImport } from './routes/_authenticated/vehicles.$vehicleId'
 import { Route as ApiPublicHealthRouteImport } from './routes/api/public/health'
 
 const IndexRoute = IndexRouteImport.update({
@@ -97,11 +98,6 @@ const AuthenticatedSettingsRoute = AuthenticatedSettingsRouteImport.update({
   path: '/settings',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const AuthenticatedVehiclesRoute = AuthenticatedVehiclesRouteImport.update({
-  id: '/vehicles',
-  path: '/vehicles',
-  getParentRoute: () => AuthenticatedRouteRoute,
-} as any)
 const AuthenticatedFieldIndexRoute = AuthenticatedFieldIndexRouteImport.update({
   id: '/field/',
   path: '/field/',
@@ -136,6 +132,18 @@ const AuthenticatedUsersUserIdRoute =
     path: '/users/$userId',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedVehiclesIndexRoute =
+  AuthenticatedVehiclesIndexRouteImport.update({
+    id: '/vehicles/',
+    path: '/vehicles/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedVehiclesVehicleIdRoute =
+  AuthenticatedVehiclesVehicleIdRouteImport.update({
+    id: '/vehicles/$vehicleId',
+    path: '/vehicles/$vehicleId',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const ApiPublicHealthRoute = ApiPublicHealthRouteImport.update({
   id: '/api/public/health',
   path: '/api/public/health',
@@ -155,14 +163,15 @@ export interface FileRoutesByFullPath {
   '/overview': typeof AuthenticatedOverviewRoute
   '/reports': typeof AuthenticatedReportsRoute
   '/settings': typeof AuthenticatedSettingsRoute
-  '/vehicles': typeof AuthenticatedVehiclesRoute
   '/field/activity': typeof AuthenticatedFieldActivityRoute
   '/field/profile': typeof AuthenticatedFieldProfileRoute
   '/field/vehicles': typeof AuthenticatedFieldVehiclesRoute
   '/users/$userId': typeof AuthenticatedUsersUserIdRoute
+  '/vehicles/$vehicleId': typeof AuthenticatedVehiclesVehicleIdRoute
   '/api/public/health': typeof ApiPublicHealthRoute
   '/field/': typeof AuthenticatedFieldIndexRoute
   '/users/': typeof AuthenticatedUsersIndexRoute
+  '/vehicles/': typeof AuthenticatedVehiclesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -177,14 +186,15 @@ export interface FileRoutesByTo {
   '/overview': typeof AuthenticatedOverviewRoute
   '/reports': typeof AuthenticatedReportsRoute
   '/settings': typeof AuthenticatedSettingsRoute
-  '/vehicles': typeof AuthenticatedVehiclesRoute
   '/field/activity': typeof AuthenticatedFieldActivityRoute
   '/field/profile': typeof AuthenticatedFieldProfileRoute
   '/field/vehicles': typeof AuthenticatedFieldVehiclesRoute
   '/users/$userId': typeof AuthenticatedUsersUserIdRoute
+  '/vehicles/$vehicleId': typeof AuthenticatedVehiclesVehicleIdRoute
   '/api/public/health': typeof ApiPublicHealthRoute
   '/field': typeof AuthenticatedFieldIndexRoute
   '/users': typeof AuthenticatedUsersIndexRoute
+  '/vehicles': typeof AuthenticatedVehiclesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -201,14 +211,15 @@ export interface FileRoutesById {
   '/_authenticated/overview': typeof AuthenticatedOverviewRoute
   '/_authenticated/reports': typeof AuthenticatedReportsRoute
   '/_authenticated/settings': typeof AuthenticatedSettingsRoute
-  '/_authenticated/vehicles': typeof AuthenticatedVehiclesRoute
   '/_authenticated/field/activity': typeof AuthenticatedFieldActivityRoute
   '/_authenticated/field/profile': typeof AuthenticatedFieldProfileRoute
   '/_authenticated/field/vehicles': typeof AuthenticatedFieldVehiclesRoute
   '/_authenticated/users/$userId': typeof AuthenticatedUsersUserIdRoute
+  '/_authenticated/vehicles/$vehicleId': typeof AuthenticatedVehiclesVehicleIdRoute
   '/api/public/health': typeof ApiPublicHealthRoute
   '/_authenticated/field/': typeof AuthenticatedFieldIndexRoute
   '/_authenticated/users/': typeof AuthenticatedUsersIndexRoute
+  '/_authenticated/vehicles/': typeof AuthenticatedVehiclesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -225,14 +236,15 @@ export interface FileRouteTypes {
     | '/overview'
     | '/reports'
     | '/settings'
-    | '/vehicles'
     | '/field/activity'
     | '/field/profile'
     | '/field/vehicles'
     | '/users/$userId'
+    | '/vehicles/$vehicleId'
     | '/api/public/health'
     | '/field/'
     | '/users/'
+    | '/vehicles/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -247,14 +259,15 @@ export interface FileRouteTypes {
     | '/overview'
     | '/reports'
     | '/settings'
-    | '/vehicles'
     | '/field/activity'
     | '/field/profile'
     | '/field/vehicles'
     | '/users/$userId'
+    | '/vehicles/$vehicleId'
     | '/api/public/health'
     | '/field'
     | '/users'
+    | '/vehicles'
   id:
     | '__root__'
     | '/'
@@ -270,14 +283,15 @@ export interface FileRouteTypes {
     | '/_authenticated/overview'
     | '/_authenticated/reports'
     | '/_authenticated/settings'
-    | '/_authenticated/vehicles'
     | '/_authenticated/field/activity'
     | '/_authenticated/field/profile'
     | '/_authenticated/field/vehicles'
     | '/_authenticated/users/$userId'
+    | '/_authenticated/vehicles/$vehicleId'
     | '/api/public/health'
     | '/_authenticated/field/'
     | '/_authenticated/users/'
+    | '/_authenticated/vehicles/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -382,13 +396,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedSettingsRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/_authenticated/vehicles': {
-      id: '/_authenticated/vehicles'
-      path: '/vehicles'
-      fullPath: '/vehicles'
-      preLoaderRoute: typeof AuthenticatedVehiclesRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
     '/_authenticated/field/': {
       id: '/_authenticated/field/'
       path: '/field'
@@ -431,6 +438,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedUsersUserIdRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/vehicles/': {
+      id: '/_authenticated/vehicles/'
+      path: '/vehicles'
+      fullPath: '/vehicles/'
+      preLoaderRoute: typeof AuthenticatedVehiclesIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/vehicles/$vehicleId': {
+      id: '/_authenticated/vehicles/$vehicleId'
+      path: '/vehicles/$vehicleId'
+      fullPath: '/vehicles/$vehicleId'
+      preLoaderRoute: typeof AuthenticatedVehiclesVehicleIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/api/public/health': {
       id: '/api/public/health'
       path: '/api/public/health'
@@ -450,13 +471,14 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedOverviewRoute: typeof AuthenticatedOverviewRoute
   AuthenticatedReportsRoute: typeof AuthenticatedReportsRoute
   AuthenticatedSettingsRoute: typeof AuthenticatedSettingsRoute
-  AuthenticatedVehiclesRoute: typeof AuthenticatedVehiclesRoute
   AuthenticatedFieldActivityRoute: typeof AuthenticatedFieldActivityRoute
   AuthenticatedFieldProfileRoute: typeof AuthenticatedFieldProfileRoute
   AuthenticatedFieldVehiclesRoute: typeof AuthenticatedFieldVehiclesRoute
   AuthenticatedUsersUserIdRoute: typeof AuthenticatedUsersUserIdRoute
+  AuthenticatedVehiclesVehicleIdRoute: typeof AuthenticatedVehiclesVehicleIdRoute
   AuthenticatedFieldIndexRoute: typeof AuthenticatedFieldIndexRoute
   AuthenticatedUsersIndexRoute: typeof AuthenticatedUsersIndexRoute
+  AuthenticatedVehiclesIndexRoute: typeof AuthenticatedVehiclesIndexRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
@@ -468,13 +490,14 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedOverviewRoute: AuthenticatedOverviewRoute,
   AuthenticatedReportsRoute: AuthenticatedReportsRoute,
   AuthenticatedSettingsRoute: AuthenticatedSettingsRoute,
-  AuthenticatedVehiclesRoute: AuthenticatedVehiclesRoute,
   AuthenticatedFieldActivityRoute: AuthenticatedFieldActivityRoute,
   AuthenticatedFieldProfileRoute: AuthenticatedFieldProfileRoute,
   AuthenticatedFieldVehiclesRoute: AuthenticatedFieldVehiclesRoute,
   AuthenticatedUsersUserIdRoute: AuthenticatedUsersUserIdRoute,
+  AuthenticatedVehiclesVehicleIdRoute: AuthenticatedVehiclesVehicleIdRoute,
   AuthenticatedFieldIndexRoute: AuthenticatedFieldIndexRoute,
   AuthenticatedUsersIndexRoute: AuthenticatedUsersIndexRoute,
+  AuthenticatedVehiclesIndexRoute: AuthenticatedVehiclesIndexRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =

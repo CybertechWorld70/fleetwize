@@ -134,3 +134,14 @@ export const ACCOUNT_STATUS = {
   deactivated: { label: "Deactivated", tone: "neutral" as Tone },
 };
 export type AccountStatus = keyof typeof ACCOUNT_STATUS;
+
+/* ---------- Vehicle attributes (PROVISIONAL P-19) ---------- */
+// Suggested values; the database stores free text so new categories don't need a release.
+export const VEHICLE_CATEGORIES = ["Sedan", "SUV", "Pickup", "Van", "Bus", "Truck", "Motorcycle", "Other"] as const;
+export const FUEL_TYPES = ["Petrol", "Diesel", "Electric", "Hybrid", "CNG / LPG", "Other"] as const;
+export const VEHICLE_CLASSIFICATIONS = ["new", "refurbished"] as const;
+export type VehicleClassification = (typeof VEHICLE_CLASSIFICATIONS)[number];
+export const VEHICLE_CLASSIFICATION_LABEL: Record<VehicleClassification, string> = {
+  new: "New",
+  refurbished: "Refurbished",
+};

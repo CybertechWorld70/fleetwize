@@ -132,3 +132,18 @@ export const ROLE_SUMMARY: Record<Role, string[]> = {
     "Grant or revoke System Admin for others",
   ],
 };
+
+/* ---------- Vehicle register (PROVISIONAL P-18, mirrors can_edit_vehicles) ---------- */
+
+/** Register and edit vehicles: Vehicle Admin or Vehicle Manager at the facility, or System Admin. */
+export function canEditVehicles(s: AccessSubject, facilityId: string): boolean {
+  if (!isActive(s)) return false;
+  if (s.isSystemAdmin) return true;
+  const role = roleAt(s, facilityId);
+  return role === "vehicle_admin" || role === "vehicle_manager";
+}
+
+/** Audit entries for a facility (P-12): Vehicle Admin/Manager there, or System Admin. */
+export function canSeeFacilityAudit(s: AccessSubject, facilityId: string): boolean {
+  return canEditVehicles(s, facilityId);
+}

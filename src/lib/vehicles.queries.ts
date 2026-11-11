@@ -128,12 +128,19 @@ export interface VehicleAuditEntry {
   after: Record<string, unknown> | null;
 }
 
+export interface VehicleDetail {
+  vehicle: VehicleRecord;
+  movements: VehicleMovement[];
+  workOrders: VehicleWorkOrder[];
+  audit: VehicleAuditEntry[];
+}
+
 const str = (v: string | number | null | undefined) => (v === null || v === undefined ? "" : String(v));
 
 export const vehicleDetailQueryOptions = (vehicleId: string) =>
   queryOptions({
     queryKey: ["vehicles", vehicleId],
-    queryFn: async () => {
+    queryFn: async (): Promise<VehicleDetail | null> => {
       const [vRes, mRes, wRes] = await Promise.all([
         supabase.from("vehicles").select("*, facilities(name, code)").eq("id", vehicleId).maybeSingle(),
         supabase
@@ -252,7 +259,7 @@ export const vehicleDetailQueryOptions = (vehicleId: string) =>
     },
   });
 
-export type VehicleDetail = NonNullable<Awaited<ReturnType<ReturnType<typeof vehicleDetailQueryOptions>["queryFn"] & {}>>>;
+
 
 /* ---------- Writes (database functions re-check permission, state and duplicates) ---------- */
 

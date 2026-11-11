@@ -23,7 +23,7 @@ import {
 import { formatDateTime } from "@/lib/format";
 import { facilityName, SAMPLE_MAINTENANCE, SAMPLE_VEHICLES } from "@/lib/sample-data";
 
-export const Route = createFileRoute("/_authenticated/vehicles")({
+export const Route = createFileRoute("/_authenticated/vehicles/")({
   validateSearch: (search: Record<string, unknown>): { q?: string | undefined } => {
     const q = search["q"];
     return { q: typeof q === "string" && q ? q : undefined };

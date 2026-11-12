@@ -40,3 +40,4 @@ use the editor.
 - Signed-in pages live under `src/routes/_authenticated/` (client-only session gate); the public homepage is `/`, the signed-in home is `/overview`, and `/auth`, `/reset-password`, `/setup` stay public — keeps marketing and app separate without duplicate `/` routes.
 - Who-can-do-what UI rules live in `src/lib/access.ts` and must mirror the database permission functions, which stay the authority — screens only offer actions the server will accept.
 - Web pages wrap themselves in `AppShell`; field pages wrap in `FieldShell` — keeps pages movable under an auth layout later without layout rewrites.
+- Vehicle form validation and edit-diff rules live in `src/lib/vehicles.ts` and mirror `vehicle_validate_fields` / `vehicle_update`, which stay the authority — people see problems before saving without a second rulebook.

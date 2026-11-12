@@ -147,3 +147,11 @@ export function canEditVehicles(s: AccessSubject, facilityId: string): boolean {
 export function canSeeFacilityAudit(s: AccessSubject, facilityId: string): boolean {
   return canEditVehicles(s, facilityId);
 }
+
+/* ---------- Movements (PROVISIONAL P-09, wired in Milestone 5) ---------- */
+
+/** Permanent ownership transfer and reversals: Vehicle Manager at the facility, or System Admin. */
+export function canAuthoriseOwnershipTransfer(s: AccessSubject, facilityId: string): boolean {
+  if (!isActive(s)) return false;
+  return s.isSystemAdmin || roleAt(s, facilityId) === "vehicle_manager";
+}

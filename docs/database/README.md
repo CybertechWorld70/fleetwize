@@ -1,4 +1,4 @@
-# Fleetwize database (Milestones 2–3)
+# Fleetwize database (Milestones 2–4)
 
 Managed PostgreSQL on Lovable Cloud. Migrations live in `drizzle/migrations/` and are applied by Lovable.
 
@@ -27,6 +27,16 @@ Access-check functions (used by every policy): `is_active_user`, `is_system_admi
 Rules live in `can_assign_facility_role` and `can_manage_user` (provisional P-15). Nobody can change their own access. Profile status and email can't be changed by direct client updates.
 
 Triggers on sign-in accounts: new accounts get a profile with status `invited` (or `active` if already confirmed); confirming the invitation sets `active` and records "Invitation accepted"; each sign-in updates `last_seen_at`. Public sign-up is disabled (D-005); invitations, resends and sign-in blocking on deactivation run in server functions (`src/lib/users.functions.ts`).
+
+## Vehicle register (Milestone 4)
+
+| Function (callable by signed-in users) | What it does |
+|---|---|
+| `vehicle_check_duplicates(registration, vin, exclude)` | Finds existing vehicles with the same registration (ignoring case, spaces, punctuation) or VIN anywhere. Matches outside the caller's facilities are reported without details. |
+| `vehicle_register(data)` | Adds a vehicle as `registered` (P-20) after permission (P-18), field (P-19) and duplicate checks; audited "Vehicle registered". Refused attempts are audited as denied. |
+| `vehicle_update(vehicle, expected_version, changes, reason)` | Edits descriptive fields only (P-21) with optimistic concurrency on `version`; reason required for registration/VIN changes or a lower odometer; audited "Vehicle details edited" with before/after values. |
+
+Permission helper: `can_edit_vehicles(user, facility)`. Validation helpers `vehicle_validate_fields` / `vehicle_assert_unique` are internal (not callable by clients).
 
 ## Tables
 

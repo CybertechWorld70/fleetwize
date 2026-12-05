@@ -28,6 +28,7 @@ export type Database = {
           uploaded_by: string | null
           uploaded_by_name: string
         }
+        ComputedFields: never
         Insert: {
           content_type: string
           created_at?: string
@@ -77,10 +78,11 @@ export type Database = {
           entity_type: string
           facility_id: string | null
           id: string
-          metadata: Json
+          metadata: NonNullable<Json>
           outcome: Database["public"]["Enums"]["audit_outcome"]
           reason: string | null
         }
+        ComputedFields: never
         Insert: {
           action: string
           actor_id?: string | null
@@ -93,7 +95,7 @@ export type Database = {
           entity_type: string
           facility_id?: string | null
           id?: string
-          metadata?: Json
+          metadata?: NonNullable<Json>
           outcome?: Database["public"]["Enums"]["audit_outcome"]
           reason?: string | null
         }
@@ -109,7 +111,7 @@ export type Database = {
           entity_type?: string
           facility_id?: string | null
           id?: string
-          metadata?: Json
+          metadata?: NonNullable<Json>
           outcome?: Database["public"]["Enums"]["audit_outcome"]
           reason?: string | null
         }
@@ -137,6 +139,7 @@ export type Database = {
           timezone: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           address?: string | null
@@ -176,6 +179,7 @@ export type Database = {
           to_status: Database["public"]["Enums"]["maintenance_status"] | null
           work_order_id: string
         }
+        ComputedFields: never
         Insert: {
           actor_id?: string | null
           actor_name: string
@@ -238,6 +242,7 @@ export type Database = {
           vehicle_id: string
           vendor: string | null
         }
+        ComputedFields: never
         Insert: {
           actual_cost?: number | null
           assignee_name?: string | null
@@ -344,6 +349,7 @@ export type Database = {
           to_label: string
           vehicle_id: string
         }
+        ComputedFields: never
         Insert: {
           actor_id?: string | null
           actor_name: string
@@ -438,6 +444,7 @@ export type Database = {
           status: Database["public"]["Enums"]["account_status"]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email?: string
@@ -471,6 +478,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           created_at?: string
@@ -516,6 +524,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           granted_by?: string | null
@@ -559,6 +568,7 @@ export type Database = {
           vin: string | null
           year: number | null
         }
+        ComputedFields: never
         Insert: {
           category?: string | null
           classification?: string | null
@@ -698,7 +708,7 @@ export type Database = {
         }
         Returns: boolean
       }
-      health_check: { Args: never; Returns: Json }
+      health_check: { Args: Record<PropertyKey, never>; Returns: Json }
       is_active_user: { Args: { _uid: string }; Returns: boolean }
       is_system_admin: { Args: { _uid: string }; Returns: boolean }
       maintenance_transition_allowed: {

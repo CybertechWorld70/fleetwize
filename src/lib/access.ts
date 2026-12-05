@@ -150,8 +150,24 @@ export function canSeeFacilityAudit(s: AccessSubject, facilityId: string): boole
 
 /* ---------- Movements (PROVISIONAL P-09, wired in Milestone 5) ---------- */
 
+/** Record check-in, temporary handover, and return: any active role at the facility, or System Admin. */
+export function canRecordMovement(s: AccessSubject, facilityId: string): boolean {
+  if (!isActive(s)) return false;
+  return s.isSystemAdmin || roleAt(s, facilityId) !== null;
+}
+
+/** Transfer a vehicle to another facility (PROVISIONAL P-22): Vehicle Admin/Manager at the source facility, or System Admin. */
+export function canTransferFacility(s: AccessSubject, facilityId: string): boolean {
+  return canEditVehicles(s, facilityId);
+}
+
 /** Permanent ownership transfer and reversals: Vehicle Manager at the facility, or System Admin. */
 export function canAuthoriseOwnershipTransfer(s: AccessSubject, facilityId: string): boolean {
   if (!isActive(s)) return false;
   return s.isSystemAdmin || roleAt(s, facilityId) === "vehicle_manager";
+}
+
+/** Reverse a movement (PROVISIONAL P-10): Vehicle Manager at the facility, or System Admin. */
+export function canReverseMovement(s: AccessSubject, facilityId: string): boolean {
+  return canAuthoriseOwnershipTransfer(s, facilityId);
 }

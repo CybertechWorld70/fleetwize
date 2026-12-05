@@ -17,6 +17,8 @@ export interface MovementListItem {
   toLabel: string;
   actorName: string;
   occurredAt: string;
+  relatedMovementId?: string | null;
+  reason?: string | null;
 }
 
 /**
@@ -30,7 +32,7 @@ export const movementsQueryOptions = queryOptions({
     const { data: movementRows, error } = await supabase
       .from("movements")
       .select(
-        "id, ref, vehicle_id, movement_type, facility_id, destination_facility_id, from_label, to_label, actor_name, occurred_at",
+        "id, ref, vehicle_id, movement_type, facility_id, destination_facility_id, from_label, to_label, actor_name, occurred_at, related_movement_id, reason",
       )
       .order("occurred_at", { ascending: false })
       .limit(500);
@@ -71,6 +73,8 @@ export const movementsQueryOptions = queryOptions({
       toLabel: row.to_label,
       actorName: row.actor_name,
       occurredAt: row.occurred_at,
+      relatedMovementId: row.related_movement_id,
+      reason: row.reason,
     }));
   },
 });
@@ -109,4 +113,140 @@ export function filterMovements(rows: MovementListItem[], filters: MovementFilte
       movement.destinationFacilityName ?? "",
     ].some((value) => value.toLocaleLowerCase().includes(query));
   });
+}
+
+/* ---------- Transactional movement writes (database functions are the authority) ---------- */
+
+function mapRpcError(error: { message: string; code?: string | undefined }): Error & { stale?: boolean } {
+  const err = new Error(error.message) as Error & { stale?: boolean };
+  err.stale = error.code === "40001";
+  return err;
+}
+
+export async function recordCheckIn(args: {
+  vehicleId: string;
+  expectedVersion: number;
+  odometerKm?: number | null;
+  conditionNote?: string;
+  reason?: string;
+  clientTxnId?: string;
+}): Promise<string> {
+  const { data, error } = await supabase.rpc("movement_check_in", {
+    _vehicle: args.vehicleId,
+    _expected_version: args.expectedVersion,
+    ...(args.odometerKm !== undefined && args.odometerKm !== null ? { _odometer_km: args.odometerKm } : {}),
+    ...(args.conditionNote ? { _condition_note: args.conditionNote } : {}),
+    ...(args.reason ? { _reason: args.reason } : {}),
+    ...(args.clientTxnId ? { _client_txn_id: args.clientTxnId } : {}),
+  });
+  if (error) throw mapRpcError(error);
+  return data;
+}
+
+export async function recordTemporaryHandover(args: {
+  vehicleId: string;
+  expectedVersion: number;
+  custodianName: string;
+  custodianPhone: string;
+  reason: string;
+  odometerKm?: number | null;
+  conditionNote?: string;
+  expectedReturnAt?: string;
+  clientTxnId?: string;
+}): Promise<string> {
+  const { data, error } = await supabase.rpc("movement_temporary_handover", {
+    _vehicle: args.vehicleId,
+    _expected_version: args.expectedVersion,
+    _custodian_name: args.custodianName,
+    _custodian_phone: args.custodianPhone,
+    _reason: args.reason,
+    ...(args.odometerKm !== undefined && args.odometerKm !== null ? { _odometer_km: args.odometerKm } : {}),
+    ...(args.conditionNote ? { _condition_note: args.conditionNote } : {}),
+    ...(args.expectedReturnAt ? { _expected_return_at: args.expectedReturnAt } : {}),
+    ...(args.clientTxnId ? { _client_txn_id: args.clientTxnId } : {}),
+  });
+  if (error) throw mapRpcError(error);
+  return data;
+}
+
+export async function recordReturn(args: {
+  vehicleId: string;
+  expectedVersion: number;
+  odometerKm?: number | null;
+  conditionNote?: string;
+  reason?: string;
+  clientTxnId?: string;
+}): Promise<string> {
+  const { data, error } = await supabase.rpc("movement_return", {
+    _vehicle: args.vehicleId,
+    _expected_version: args.expectedVersion,
+    ...(args.odometerKm !== undefined && args.odometerKm !== null ? { _odometer_km: args.odometerKm } : {}),
+    ...(args.conditionNote ? { _condition_note: args.conditionNote } : {}),
+    ...(args.reason ? { _reason: args.reason } : {}),
+    ...(args.clientTxnId ? { _client_txn_id: args.clientTxnId } : {}),
+  });
+  if (error) throw mapRpcError(error);
+  return data;
+}
+
+export async function recordOwnershipTransfer(args: {
+  vehicleId: string;
+  expectedVersion: number;
+  newOwner: string;
+  effectiveDate: string;
+  reason: string;
+  odometerKm?: number | null;
+  conditionNote?: string;
+  clientTxnId?: string;
+}): Promise<string> {
+  const { data, error } = await supabase.rpc("movement_ownership_transfer", {
+    _vehicle: args.vehicleId,
+    _expected_version: args.expectedVersion,
+    _new_owner: args.newOwner,
+    _effective_date: args.effectiveDate,
+    _reason: args.reason,
+    ...(args.odometerKm !== undefined && args.odometerKm !== null ? { _odometer_km: args.odometerKm } : {}),
+    ...(args.conditionNote ? { _condition_note: args.conditionNote } : {}),
+    ...(args.clientTxnId ? { _client_txn_id: args.clientTxnId } : {}),
+  });
+  if (error) throw mapRpcError(error);
+  return data;
+}
+
+export async function recordFacilityTransfer(args: {
+  vehicleId: string;
+  expectedVersion: number;
+  destinationFacilityId: string;
+  reason: string;
+  odometerKm?: number | null;
+  conditionNote?: string;
+  clientTxnId?: string;
+}): Promise<string> {
+  const { data, error } = await supabase.rpc("movement_facility_transfer", {
+    _vehicle: args.vehicleId,
+    _expected_version: args.expectedVersion,
+    _destination_facility: args.destinationFacilityId,
+    _reason: args.reason,
+    ...(args.odometerKm !== undefined && args.odometerKm !== null ? { _odometer_km: args.odometerKm } : {}),
+    ...(args.conditionNote ? { _condition_note: args.conditionNote } : {}),
+    ...(args.clientTxnId ? { _client_txn_id: args.clientTxnId } : {}),
+  });
+  if (error) throw mapRpcError(error);
+  return data;
+}
+
+export async function reverseMovement(args: {
+  movementId: string;
+  expectedVersion: number;
+  reason: string;
+  clientTxnId?: string;
+}): Promise<string> {
+  const { data, error } = await supabase.rpc("movement_reverse", {
+    _movement_id: args.movementId,
+    _expected_version: args.expectedVersion,
+    _reason: args.reason,
+    ...(args.clientTxnId ? { _client_txn_id: args.clientTxnId } : {}),
+  });
+  if (error) throw mapRpcError(error);
+  return data;
 }

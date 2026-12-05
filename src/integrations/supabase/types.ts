@@ -673,12 +673,28 @@ export type Database = {
         }
         Returns: boolean
       }
+      can_authorise_ownership_transfer: {
+        Args: { _facility: string; _uid: string }
+        Returns: boolean
+      }
       can_edit_vehicles: {
         Args: { _facility: string; _uid: string }
         Returns: boolean
       }
       can_manage_user: {
         Args: { _actor: string; _target: string }
+        Returns: boolean
+      }
+      can_record_movement: {
+        Args: { _facility: string; _uid: string }
+        Returns: boolean
+      }
+      can_reverse_movement: {
+        Args: { _facility: string; _uid: string }
+        Returns: boolean
+      }
+      can_transfer_facility: {
+        Args: { _facility: string; _uid: string }
         Returns: boolean
       }
       can_view_user: {
@@ -718,6 +734,86 @@ export type Database = {
         }
         Returns: boolean
       }
+      movement_check_in: {
+        Args: {
+          _client_txn_id?: string
+          _condition_note?: string
+          _expected_version: number
+          _odometer_km?: number
+          _reason?: string
+          _source?: Database["public"]["Enums"]["movement_source"]
+          _vehicle: string
+        }
+        Returns: string
+      }
+      movement_facility_transfer: {
+        Args: {
+          _client_txn_id?: string
+          _condition_note?: string
+          _destination_facility: string
+          _expected_version: number
+          _odometer_km?: number
+          _reason: string
+          _source?: Database["public"]["Enums"]["movement_source"]
+          _vehicle: string
+        }
+        Returns: string
+      }
+      movement_ownership_transfer: {
+        Args: {
+          _client_txn_id?: string
+          _condition_note?: string
+          _effective_date: string
+          _expected_version: number
+          _new_owner: string
+          _odometer_km?: number
+          _reason: string
+          _source?: Database["public"]["Enums"]["movement_source"]
+          _vehicle: string
+        }
+        Returns: string
+      }
+      movement_return: {
+        Args: {
+          _client_txn_id?: string
+          _condition_note?: string
+          _expected_version: number
+          _odometer_km?: number
+          _reason?: string
+          _source?: Database["public"]["Enums"]["movement_source"]
+          _vehicle: string
+        }
+        Returns: string
+      }
+      movement_reverse: {
+        Args: {
+          _client_txn_id?: string
+          _expected_version: number
+          _movement_id: string
+          _reason: string
+          _source?: Database["public"]["Enums"]["movement_source"]
+        }
+        Returns: string
+      }
+      movement_temporary_handover: {
+        Args: {
+          _client_txn_id?: string
+          _condition_note?: string
+          _custodian_name: string
+          _custodian_phone: string
+          _expected_return_at?: string
+          _expected_version: number
+          _odometer_km?: number
+          _reason: string
+          _source?: Database["public"]["Enums"]["movement_source"]
+          _vehicle: string
+        }
+        Returns: string
+      }
+      movement_validate_odometer: {
+        Args: { _odometer: number }
+        Returns: undefined
+      }
       normalize_registration: { Args: { _reg: string }; Returns: string }
       vehicle_assert_unique: {
         Args: { _exclude: string; _reg: string; _vin: string }
@@ -734,6 +830,10 @@ export type Database = {
           vehicle_id: string
           visible: boolean
         }[]
+      }
+      vehicle_has_blocking_maintenance: {
+        Args: { _vehicle: string }
+        Returns: boolean
       }
       vehicle_register: { Args: { _data: Json }; Returns: string }
       vehicle_update: {

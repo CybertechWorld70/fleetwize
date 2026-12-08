@@ -156,9 +156,9 @@ export function canRecordMovement(s: AccessSubject, facilityId: string): boolean
   return s.isSystemAdmin || roleAt(s, facilityId) !== null;
 }
 
-/** Transfer a vehicle to another facility (PROVISIONAL P-22): Vehicle Admin/Manager at the source facility, or System Admin. */
+/** Facility transfer: sending-facility Vehicle Manager or System Admin; destination approval is not required. */
 export function canTransferFacility(s: AccessSubject, facilityId: string): boolean {
-  return canEditVehicles(s, facilityId);
+  return canAuthoriseOwnershipTransfer(s, facilityId);
 }
 
 /** Permanent ownership transfer and reversals: Vehicle Manager at the facility, or System Admin. */

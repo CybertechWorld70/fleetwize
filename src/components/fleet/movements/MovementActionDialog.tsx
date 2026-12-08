@@ -133,21 +133,21 @@ export function MovementActionDialog({
         vehicleId: vehicle.id,
         expectedVersion: vehicle.version,
         odometerKm: odoVal,
-        conditionNote: conditionNote.trim() || undefined,
+        ...(conditionNote.trim() ? { conditionNote: conditionNote.trim() } : {}),
         clientTxnId: txnId,
       };
       if (kind === "check_in") {
-        await recordCheckIn({ ...base, reason: reason.trim() || undefined });
+        await recordCheckIn({ ...base, ...(reason.trim() ? { reason: reason.trim() } : {}) });
       } else if (kind === "temporary_handover") {
         await recordTemporaryHandover({
           ...base,
           custodianName: custodianName.trim(),
           custodianPhone: custodianPhone.trim(),
           reason: reason.trim(),
-          expectedReturnAt: expectedReturn ? new Date(expectedReturn).toISOString() : undefined,
+          ...(expectedReturn ? { expectedReturnAt: new Date(expectedReturn).toISOString() } : {}),
         });
       } else if (kind === "return") {
-        await recordReturn({ ...base, reason: reason.trim() || undefined });
+        await recordReturn({ ...base, ...(reason.trim() ? { reason: reason.trim() } : {}) });
       } else {
         await recordFacilityTransfer({ ...base, destinationFacilityId, reason: reason.trim() });
       }
@@ -160,7 +160,7 @@ export function MovementActionDialog({
       onOpenChange(false);
     } catch (err) {
       const eObj = err as Error & { stale?: boolean };
-      setSubmitError({ message: eObj.message || "Couldn't record movement", stale: eObj.stale });
+      setSubmitError({ message: eObj.message || "Couldn't record movement", stale: eObj.stale === true });
     } finally {
       setSubmitting(false);
     }
@@ -168,7 +168,7 @@ export function MovementActionDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-lg">
+      <DialogContent className="max-h-[90dvh] overflow-y-auto sm:max-w-lg">
         <DialogHeader>
           <DialogTitle>{copy.title}</DialogTitle>
           <DialogDescription>

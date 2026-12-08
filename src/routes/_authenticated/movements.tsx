@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeftRight, Search } from "lucide-react";
 import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
@@ -111,7 +111,7 @@ function Movements() {
                   {rows.map((movement) => (
                     <TableRow key={movement.id}>
                       <TableCell className="pl-5 font-mono text-xs font-medium">{movement.ref}</TableCell>
-                      <TableCell className="whitespace-nowrap font-medium">{movement.registration}</TableCell>
+                      <TableCell className="whitespace-nowrap font-medium"><Link to="/vehicles/$vehicleId" params={{ vehicleId: movement.vehicleId }} className="text-primary hover:underline">{movement.registration}</Link></TableCell>
                       <TableCell>
                         <StatusBadge {...MOVEMENT_TYPE[movement.type]} />
                       </TableCell>

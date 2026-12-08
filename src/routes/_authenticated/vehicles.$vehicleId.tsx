@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRightLeft, Building2, KeyRound, LogIn, Pencil, ShieldCheck, UserRound, Wrench } from "lucide-react";
+import { ArrowLeft, ArrowRightLeft, Building2, KeyRound, LogIn, Pencil, ShieldCheck, Undo2, UserRound, Wrench } from "lucide-react";
 import { useState, type ReactNode } from "react";
 
 import { AppShell } from "@/components/fleet/AppShell";
@@ -9,10 +9,13 @@ import { PageHeader, Panel } from "@/components/fleet/PageHeader";
 import { EmptyState, ErrorState, LoadingRows } from "@/components/fleet/States";
 import { StatusBadge } from "@/components/fleet/StatusBadge";
 import { VehicleFormDialog } from "@/components/fleet/vehicles/VehicleFormDialog";
+import { MovementActionDialog } from "@/components/fleet/movements/MovementActionDialog";
+import { OwnershipTransferDialog, ReversalDialog } from "@/components/fleet/movements/OwnershipAndReversalDialogs";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
-import { canAuthoriseOwnershipTransfer, canEditVehicles, canSeeFacilityAudit } from "@/lib/access";
+import { canEditVehicles, canSeeFacilityAudit } from "@/lib/access";
+import { canReverseTarget, isMovementReversed, movementEligibility, type MovementActionKind, type MovementEligibility } from "@/lib/movements";
 import {
   isMaintenanceOpen,
   MAINTENANCE_STATUS,
@@ -106,12 +109,17 @@ function Profile({ detail }: { detail: VehicleDetail }) {
   const me = useMe();
   const { vehicle: v, movements, workOrders, audit } = detail;
   const [editOpen, setEditOpen] = useState(false);
+  const [movementKind, setMovementKind] = useState<MovementActionKind | null>(null);
+  const [reversalTarget, setReversalTarget] = useState<VehicleMovement | null>(null);
   const canEdit = canEditVehicles(me, v.facilityId);
   const canAudit = canSeeFacilityAudit(me, v.facilityId);
   const openOrders = workOrders.filter((w) => isMaintenanceOpen(w.status));
   const blocking = openOrders.some((w) => w.blocks);
   const custodyEvents = movements.filter((m) => m.type === "temporary_handover" || m.type === "return");
   const ownershipEvents = movements.filter((m) => m.type === "ownership_transfer");
+  const eligibility = movementEligibility({ status: v.status, facilityId: v.facilityId, hasBlockingMaintenance: blocking, actor: me });
+  const latest = movements[0];
+  const reverseAllowed = latest && canReverseTarget({ movementId: latest.id, movements, facilityId: v.facilityId, actor: me });
 
   return (
     <>
@@ -131,7 +139,10 @@ function Profile({ detail }: { detail: VehicleDetail }) {
         }
       />
 
-      <MovementActions canTransfer={canAuthoriseOwnershipTransfer(me, v.facilityId)} />
+      <MovementActions eligibility={eligibility} onAction={setMovementKind} />
+      {reverseAllowed && latest && (
+        <Button variant="outline" size="sm" onClick={() => setReversalTarget(latest)}><Undo2 /> Reverse {latest.ref}</Button>
+      )}
 
       <Tabs defaultValue="overview" className="space-y-4">
         <div className="-mx-1 overflow-x-auto px-1">
@@ -262,6 +273,7 @@ function Profile({ detail }: { detail: VehicleDetail }) {
                       <p className="font-medium">
                         {m.previousOwner ?? "—"} → {m.newOwner ?? "—"}
                       </p>
+                      {isMovementReversed(m.id, movements) && <StatusBadge label="Reversed" tone="danger" />}
                       <p className="text-xs text-muted-foreground">
                         {m.ref} · authorised by {m.actorName} · <span className="tabular">{formatDateTime(m.occurredAt)}</span>
                         {m.reason && <> · {m.reason}</>}
@@ -306,33 +318,29 @@ function Profile({ detail }: { detail: VehicleDetail }) {
       </Tabs>
 
       {canEdit && <VehicleFormDialog mode="edit" open={editOpen} onOpenChange={setEditOpen} vehicle={v} />}
+      <MovementActionDialog kind={movementKind === "ownership_transfer" ? null : movementKind} open={movementKind !== null && movementKind !== "ownership_transfer"} onOpenChange={(open) => { if (!open) setMovementKind(null); }} vehicle={v} />
+      <OwnershipTransferDialog open={movementKind === "ownership_transfer"} onOpenChange={(open) => { if (!open) setMovementKind(null); }} vehicle={v} />
+      <ReversalDialog movement={reversalTarget} open={reversalTarget !== null} onOpenChange={(open) => { if (!open) setReversalTarget(null); }} vehicle={v} />
     </>
   );
 }
 
-/** Movement actions are wired in Milestone 5; shown now so the layout and permissions can be reviewed. */
-function MovementActions({ canTransfer }: { canTransfer: boolean }) {
-  const actions: { label: string; icon: typeof LogIn; show: boolean }[] = [
-    { label: "Check in", icon: LogIn, show: true },
-    { label: "Temporary handover", icon: KeyRound, show: true },
-    { label: "Permanent ownership transfer", icon: ArrowRightLeft, show: canTransfer },
+function MovementActions({ eligibility: e, onAction }: { eligibility: MovementEligibility; onAction: (kind: MovementActionKind) => void }) {
+  const actions: { kind: MovementActionKind; label: string; icon: typeof LogIn; show: boolean }[] = [
+    { kind: "check_in", label: "Check in", icon: LogIn, show: e.checkIn },
+    { kind: "temporary_handover", label: "Temporary handover", icon: KeyRound, show: e.temporaryHandover.allowed },
+    { kind: "return", label: "Return to facility", icon: LogIn, show: e.returnVehicle },
+    { kind: "facility_transfer", label: "Facility transfer", icon: Building2, show: e.facilityTransfer },
+    { kind: "ownership_transfer", label: "Permanent ownership transfer", icon: ArrowRightLeft, show: e.ownershipTransfer },
   ];
   return (
     <div className="flex flex-wrap gap-2">
       {actions
         .filter((a) => a.show)
-        .map(({ label, icon: Icon }) => (
-          <Tooltip key={label}>
-            <TooltipTrigger asChild>
-              <span>
-                <Button variant="secondary" size="sm" disabled>
-                  <Icon /> {label}
-                </Button>
-              </span>
-            </TooltipTrigger>
-            <TooltipContent>Recording movements arrives in Milestone 5</TooltipContent>
-          </Tooltip>
+        .map(({ kind, label, icon: Icon }) => (
+          <Button key={kind} variant="secondary" size="sm" onClick={() => onAction(kind)}><Icon /> {label}</Button>
         ))}
+      {e.temporaryHandover.blockedByMaintenance && <Tooltip><TooltipTrigger asChild><span><Button variant="secondary" size="sm" disabled><KeyRound /> Temporary handover blocked</Button></span></TooltipTrigger><TooltipContent>Open blocking maintenance must be resolved first</TooltipContent></Tooltip>}
     </div>
   );
 }

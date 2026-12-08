@@ -78,7 +78,7 @@ export function OwnershipTransferDialog({
         effectiveDate,
         reason: reason.trim(),
         odometerKm: parseOdometer(odometerKm).value,
-        conditionNote: conditionNote.trim() || undefined,
+        ...(conditionNote.trim() ? { conditionNote: conditionNote.trim() } : {}),
         clientTxnId: txnId,
       });
       await Promise.all([
@@ -90,7 +90,7 @@ export function OwnershipTransferDialog({
       onOpenChange(false);
     } catch (err) {
       const eObj = err as Error & { stale?: boolean };
-      setSubmitError({ message: eObj.message || "Couldn't record ownership transfer", stale: eObj.stale });
+      setSubmitError({ message: eObj.message || "Couldn't record ownership transfer", stale: eObj.stale === true });
     } finally {
       setSubmitting(false);
     }
@@ -98,7 +98,7 @@ export function OwnershipTransferDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-lg">
+      <DialogContent className="max-h-[90dvh] overflow-y-auto sm:max-w-lg">
         <DialogHeader>
           <DialogTitle>Authorise permanent ownership transfer</DialogTitle>
           <DialogDescription>

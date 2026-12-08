@@ -326,6 +326,8 @@ export type Database = {
         Row: {
           actor_id: string | null
           actor_name: string
+          after_state: Json | null
+          before_state: Json | null
           client_txn_id: string | null
           condition_note: string | null
           custodian_name: string | null
@@ -353,6 +355,8 @@ export type Database = {
         Insert: {
           actor_id?: string | null
           actor_name: string
+          after_state?: Json | null
+          before_state?: Json | null
           client_txn_id?: string | null
           condition_note?: string | null
           custodian_name?: string | null
@@ -379,6 +383,8 @@ export type Database = {
         Update: {
           actor_id?: string | null
           actor_name?: string
+          after_state?: Json | null
+          before_state?: Json | null
           client_txn_id?: string | null
           condition_note?: string | null
           custodian_name?: string | null
@@ -745,6 +751,14 @@ export type Database = {
           _vehicle: string
         }
         Returns: string
+      }
+      movement_destinations: {
+        Args: { _source_facility: string }
+        Returns: {
+          code: string
+          id: string
+          name: string
+        }[]
       }
       movement_facility_transfer: {
         Args: {

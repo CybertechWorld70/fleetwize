@@ -1,9 +1,9 @@
-import { useQueryClient } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { AlertTriangle } from "lucide-react";
 import { useEffect, useState, type FormEvent } from "react";
 import { toast } from "sonner";
 
-import { useFacilityScope } from "@/components/fleet/facility-scope";
+import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -72,7 +72,7 @@ export function MovementActionDialog({
   vehicle: VehicleRecord;
 }) {
   const qc = useQueryClient();
-  const { facilities } = useFacilityScope();
+  const destinations = useQuery({ queryKey: ["movement-destinations", vehicle.facilityId], enabled: open && kind === "facility_transfer", queryFn: async () => { const { data, error } = await supabase.rpc("movement_destinations", { _source_facility: vehicle.facilityId }); if (error) throw error; return data; } });
   const [custodianName, setCustodianName] = useState("");
   const [custodianPhone, setCustodianPhone] = useState("");
   const [expectedReturn, setExpectedReturn] = useState("");
@@ -85,14 +85,14 @@ export function MovementActionDialog({
   const [submitting, setSubmitting] = useState(false);
   const [txnId, setTxnId] = useState("");
 
-  const destinationOptions = facilities.filter((f) => f.id !== vehicle.facilityId);
+  const destinationOptions = destinations.data ?? [];
 
   useEffect(() => {
     if (!open || !kind) return;
     setCustodianName("");
     setCustodianPhone("");
     setExpectedReturn("");
-    setDestinationFacilityId(destinationOptions[0]?.id ?? "");
+    setDestinationFacilityId("");
     setOdometerKm(vehicle.form.odometer_km);
     setReason("");
     setConditionNote("");
@@ -209,7 +209,7 @@ export function MovementActionDialog({
               <Label htmlFor="mov-dest-facility">Destination facility *</Label>
               {destinationOptions.length === 0 ? (
                 <p className="rounded-lg border px-3 py-2 text-xs text-muted-foreground">
-                  No other active facilities are in your access scope. Ask a System Admin if this vehicle needs to move elsewhere.
+                  {destinations.isPending ? "Loading destination facilities…" : destinations.isError ? "Couldn't load destination facilities. Close and try again." : "No other active destination facilities."}
                 </p>
               ) : (
                 <Select value={destinationFacilityId} onValueChange={setDestinationFacilityId}>

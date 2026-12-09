@@ -1,4 +1,4 @@
-# Fleetwize database (Milestones 2–4)
+# Fleetwize database (Milestones 2–5)
 
 Managed PostgreSQL on Lovable Cloud. Migrations live in `drizzle/migrations/` and are applied by Lovable.
 
@@ -37,6 +37,14 @@ Triggers on sign-in accounts: new accounts get a profile with status `invited` (
 | `vehicle_update(vehicle, expected_version, changes, reason)` | Edits descriptive fields only (P-21) with optimistic concurrency on `version`; reason required for registration/VIN changes or a lower odometer; audited "Vehicle details edited" with before/after values. |
 
 Permission helper: `can_edit_vehicles(user, facility)`. Validation helpers `vehicle_validate_fields` / `vehicle_assert_unique` are internal (not callable by clients).
+
+## Movements (Milestone 5)
+
+- `movement_check_in`, `movement_temporary_handover`, `movement_return`: active facility members or System Admin; vehicle-state and version checks. Temporary handover never changes legal ownership and is blocked by open blocking maintenance.
+- `movement_ownership_transfer`: source Vehicle Manager or System Admin; explicit new owner, effective date and reason.
+- `movement_facility_transfer`: sending-facility Vehicle Manager or System Admin; destination approval is not required. `movement_destinations` supplies only active destination names/codes without widening vehicle visibility.
+- `movement_reverse`: latest event only, Manager or System Admin, reason required. Exact pre-movement snapshots restore status/owner/facility/custodian; historical events without snapshots cannot safely be reversed. Odometer readings are retained rather than rolled backwards.
+- All six functions lock the vehicle, reject missing/stale versions, append movement and audit atomically, and serialize actor-scoped idempotent retries. Original events stay immutable.
 
 ## Tables
 
